@@ -1,0 +1,9 @@
+:root{--bg:var(--aa-bg);--ink:var(--aa-text);--mut:var(--aa-muted);--g:var(--aa-accent);--gl:var(--aa-sand-l);--r:var(--aa-red);--line:var(--aa-line);--card:var(--aa-card)}
+body{font-family:var(--aa-font)}
+header{background:var(--aa-accent)}
+header h1{color:#fff!important}
+header p,nav button{color:#efeae1}
+nav button{border-radius:0!important}
+.btn,.chip,.card,.empty,.pers button,.dot,.tag,.st{border-radius:0!important}
+.day .d,.tm{color:var(--aa-accent-d)!important;font-family:var(--aa-head-font)}
+.k-it{background:#7f715c}.k-as{background:#9b3b2e}.k-or{background:#a8977b}.k-ch{background:#3f4245}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heimkino Eine Taste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, praktisch, ruhig
+   IDEA eine Kino-Signalkette: Taste → Box → Beamer → Leinwand, wie ein Schaltplan im dunklen Saal
+   PICTURE die Kette als vier gezeichnete Stationen mit Verbindungen (Bluetooth, HDMI-CEC, USB-Trigger)
+   COLOUR Kinosaal-Anthrazit-Band, weisser Grund, Samtrot als Akzent, Leinwand-Weiss
+   TYPE Archivo + Inter
+   LAYOUT Titel oben, Kette volle Breite im dunklen Band; darunter Szenen, Checkliste, Varianten; Handy: alles einspaltig */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#16161a,#ececef);--mut:light-dark(#5c5c66,#a3a3ad);--line:light-dark(#e3e3e8,#2c2c33);--soft:light-dark(#f4f4f6,#1b1b1f);--red:light-dark(#b3122e,#ff5470);--hall:#18181c;--hall2:#24242a;--ok:light-dark(#1d7a46,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut);margin-top:12px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px}
+nav.scroll a:hover{border-color:var(--red)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+.hall{background:var(--hall);color:#f2f2f4}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+.st{position:relative;padding:18px 14px 16px;text-align:center}
+.st svg{width:100%;max-width:150px;height:96px;display:block;margin:0 auto 10px}
+.st b{display:block;font:700 17px Archivo,sans-serif}
+.st span{font-size:14px;color:#b9b9c4}
+.link{position:absolute;top:56px;right:-34%;width:68%;text-align:center;z-index:2;font-size:13px;color:#ffd0d8}
+.link i{display:block;height:2px;background:linear-gradient(90deg,#ff5470,#ff5470 60%,transparent 60%) 0 0/12px 2px repeat-x;margin:4px 0;animation:flow 1.2s linear infinite}
+@keyframes flow{to{background-position:12px 0}}
+@media(prefers-reduced-motion:reduce){.link i{animation:none}}
+.st:last-child .link{display:none}
+.keys{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}
+.key{background:var(--hall2);border:1px solid #3a3a42;border-radius:12px;padding:10px 14px;font-size:14px}
+.key strong{color:#ff7d92}
+@media(max-width:720px){.chain{grid-template-columns:minmax(0,1fr)}.st{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;text-align:left;align-items:center;padding:10px 0 34px}.st svg{grid-row:span 2;height:70px;margin:0}.link{top:auto;bottom:4px;left:110px;right:auto;width:auto;text-align:left}.link i{display:none}.link::before{content:"↓ "}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.card .btn{display:inline-block;background:var(--red);color:#fff;border-radius:10px;padding:8px 14px;font:700 15px Archivo,sans-serif;margin-bottom:12px}
+.card .btn.off{background:var(--ink);color:var(--bg)}
+ol.t{list-style:none;margin:10px 0 0;padding:0;counter-reset:s}
+ol.t li{position:relative;padding:0 0 10px 64px;font-size:15px}
+ol.t li em{position:absolute;left:0;top:1px;font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.soft{background:var(--soft)}
+.cl{list-style:none;margin:0;padding:0;max-width:820px}
+.cl li{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px}
+.cl input{width:26px;height:26px;accent-color:var(--red);margin:2px 0 0}
+.cl label{cursor:pointer}
+.cl label b{display:block}
+.cl small{display:block;color:var(--mut);font-size:14px}
+.cl li.done label b{text-decoration:line-through;color:var(--mut)}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 14px;max-width:820px}
+.bar{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.ghost:focus-visible,.cl input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+tr.rec td:first-child{box-shadow:inset 3px 0 var(--red)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--red);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mut);font-size:13px}.stack td.n{text-align:left}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+dl.ts{margin:0}dl.ts dt{font-weight:600;margin-top:12px}dl.ts dd{margin:2px 0 0;color:var(--mut)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;line-height:1.5;overflow-x:auto}
+.note{font-size:14px;color:var(--mut)}
+a{color:var(--red)}
+.end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.end{grid-template-columns:minmax(0,1fr)}}
+.end ul{margin:6px 0 0;padding-left:18px}
+.wire{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:16px 0 8px}
+.wp{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft);position:relative}
+.wp b{display:block;font:700 15px Archivo,sans-serif}
+.wp small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.wp.new{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.wa{flex:0 0 28px;display:flex;align-items:center;justify-content:center;color:var(--red);font-weight:700}
+@media(max-width:700px){.wire{flex-direction:column}.wa{flex-basis:26px}.wa span{transform:rotate(90deg)}}
+ol.bp{max-width:820px;padding-left:22px}ol.bp li{margin-bottom:8px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!--pwa-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7f715c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Heimkino">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="../theme/aava.css">
+<!--/pwa-->
+</head>
+<body><!--pwa--><div class="aa-bar"><a href="../">‹ Alle Apps</a><b>Heimkino</b></div><!--/pwa-->
+<header class="band" style="padding-bottom:20px"><div class="in">
+<h1>Heimkino mit einer Taste</h1>
+<p class="lead">Ziel: Beamer an, Leinwand runter, Netflix bzw. yallo offen – mit einem Druck auf der Strong-Fernbedienung oder dem Handy. Weg: HDMI-CEC weckt den BenQ, sein USB-Strom löst die Elite-Leinwand aus. Kosten ca. CHF 30, Aufwand 1–2 Stunden, kein Abo.</p>
+</div></header>
+
+<nav class="scroll" aria-label="Abschnitte"><a href="#kette">Signalkette</a><a href="#bauplan">Bauplan</a><a href="#szenen">Szenen</a><a href="#setup">Einrichtung</a><a href="#varianten">Varianten</a><a href="#stoerung">Störungen</a><a href="#ausbau">Ausbau Home Assistant</a><a href="#status">Status</a></nav>
+
+<section class="band hall" id="kette"><div class="in">
+<div class="chain">
+ <div class="st">
+  <svg viewBox="0 0 150 96" aria-hidden="true"><rect x="40" y="6" width="34" height="86" rx="12" fill="#0d0d10" stroke="#444"/><circle cx="57" cy="34" r="11" fill="#e8e8ea"/><circle cx="57" cy="34" r="5" fill="#0d0d10"/><rect x="45" y="66" width="24" height="8" rx="4" fill="#e50914"/><rect x="45" y="77" width="24" height="8" rx="4" fill="#fff"/><rect x="88" y="16" width="28" height="56" rx="6" fill="#2d2d34" stroke="#55555f"/><rect x="92" y="22" width="20" height="40" rx="2" fill="#ff5470" opacity=".7"/></svg>
+  <b>Eine Taste</b><span>Strong-FB (Netflix / Assistant / TV) oder Google-TV-App am Handy</span>
+  <div class="link">Bluetooth / WLAN<i></i></div>
+ </div>
+ <div class="st">
+  <svg viewBox="0 0 150 96" aria-hidden="true"><ellipse cx="75" cy="78" rx="52" ry="7" fill="#000" opacity=".4"/><rect x="25" y="34" width="100" height="40" rx="10" fill="#0d0d10" stroke="#444"/><rect x="25" y="34" width="100" height="6" rx="3" fill="#33333a"/><circle cx="112" cy="58" r="3" fill="#ff5470"/></svg>
+  <b>Strong Leap-S3</b><span>Android-TV-Box, startet Netflix/yallo</span>
+  <div class="link">HDMI-CEC (HDMI 1)<i></i></div>
+ </div>
+ <div class="st">
+  <svg viewBox="0 0 150 96" aria-hidden="true"><rect x="68" y="0" width="14" height="18" fill="#cfcfd3"/><rect x="20" y="18" width="110" height="46" rx="6" fill="#f2f2f4"/><rect x="20" y="52" width="110" height="12" rx="4" fill="#d6d6da"/><circle cx="104" cy="41" r="13" fill="#c9c9ce"/><circle cx="104" cy="41" r="8" fill="#2a2a33"/><path d="M104 54 L60 96 L148 96 Z" fill="#fff" opacity=".12"/><rect x="34" y="57" width="12" height="4" fill="#555"/></svg>
+  <b>BenQ Beamer</b><span>CEC an → USB liefert 5 V (QS01 = Ein)</span>
+  <div class="link">USB 5 V → Trigger 3,5 mm<i></i></div>
+ </div>
+ <div class="st">
+  <svg viewBox="0 0 150 96" aria-hidden="true"><rect x="14" y="4" width="122" height="12" rx="6" fill="#e2e2e6"/><rect x="22" y="16" width="106" height="64" fill="#fafafa"/><rect x="22" y="16" width="106" height="64" fill="url(#g)"/><rect x="20" y="80" width="110" height="5" rx="2" fill="#bdbdc2"/><circle cx="30" cy="10" r="3" fill="#5a1020"/><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs></svg>
+  <b>Elite-Leinwand</b><span>fährt runter, solange Trigger aktiv</span>
+ </div>
+</div>
+<div class="keys">
+ <div class="key"><strong>Netflix-Taste</strong> → alles an, Netflix offen</div>
+ <div class="key"><strong>TV-Taste</strong> → alles an, yallo offen (nach Umbelegung)</div>
+ <div class="key"><strong>Power</strong> → alles aus, Leinwand hoch</div>
+</div>
+</div></section>
+
+<section class="band" id="bauplan"><div class="in">
+<h2>Bauplan Leinwand: durchgelötet, ohne Steckverbindungen</h2>
+<p>Trigger-Eingang der Leinwand ist die RJ45-Buchse. Kette: BenQ-USB → weisses Elite-Kabel → schwarzes 3,5-mm-Kabel (liegt schon) → Elite-RJ45-Kabel → Leinwand. Beide Klinkenstecker des schwarzen Kabels und der Stecker des weissen Kabels werden abgeschnitten, die Adern verlötet. Vortest 5.12.: 5 V reichen, Rot/Orange = +, Grün = −.</p>
+<div class="wire">
+ <div class="wp"><b>BenQ USB-A</b><small>5 V nur bei Beamer an (QS01 = Ein)</small></div><div class="wa"><span>→</span></div>
+ <div class="wp"><b>Weisses Elite-Kabel</b><small>Stecker ab; + (Tip-Ader) / − (Masse)</small></div><div class="wa"><span>→</span></div>
+ <div class="wp new"><b>Lötstelle 1 (Beamer)</b><small>+ → Ader X, − → Schirm</small></div><div class="wa"><span>→</span></div>
+ <div class="wp"><b>Schwarzes 3,5-mm-Kabel</b><small>beide Stecker ab; eine Ader X + Schirm, zweite Ader frei</small></div><div class="wa"><span>→</span></div>
+ <div class="wp new"><b>Lötstelle 2 (Leinwand)</b><small>Ader X → Rot/Orange, Schirm → Grün</small></div><div class="wa"><span>→</span></div>
+ <div class="wp"><b>Elite-RJ45-Kabel</b><small>in RJ45-Buchse der Leinwand</small></div>
+</div>
+<ol class="bp">
+<li>Schwarzes Kabel: an beiden Enden dieselbe Innenader (gleiche Farbe) als + verwenden, Schirm als −. Zweite Innenader einzeln isolieren.</li>
+<li>Weisses Elite-Kabel: + ist die Ader zur Steckerspitze (meist Rot), − der Schirm/Schwarz. Ohne Messgerät: Funktionsprobe, bei Bedarf tauschen.</li>
+<li>Lötstellen versetzt, je Ader Schrumpfschlauch, darüber ein gemeinsamer; Zugentlastung mit Kabelbinder.</li>
+<li>Test: Strong an → Beamer an → Leinwand runter. Strong aus → nach max. 3 Min. Leinwand hoch.</li>
+</ol>
+<p class="note">Die Leinwand hat nur eine RJ45-Buchse: Trigger oder Wandschalter ZSP-WB-W. Manuell bleibt die IR-Fernbedienung ZSP-IR-W.</p>
+</div></section>
+
+<section class="band" id="szenen"><div class="in">
+<h2>Drei Szenen, eine Fernbedienung</h2>
+<p class="note">Zeiten sind Richtwerte; der BenQ braucht nach dem Einschalten einige Sekunden, die Leinwand je nach Grösse rund 20–30 s.</p>
+<div class="grid3" style="margin-top:14px">
+ <div class="card"><span class="btn">Netflix-Abend</span>
+  <ol class="t"><li><em>0 s</em>Netflix-Taste auf Strong-FB (oder Handy-App)</li><li><em>1 s</em>Box wacht auf, sendet CEC «Einschalten»</li><li><em>2–10 s</em>BenQ startet, USB-Strom an</li><li><em>sofort</em>Trigger → Leinwand fährt runter</li><li><em>~30 s</em>Bild steht, Netflix ist offen</li></ol></div>
+ <div class="card"><span class="btn">yallo TV</span>
+  <ol class="t"><li><em>0 s</em>TV-Taste (mit Button Mapper auf yallo gelegt)</li><li><em>alt.</em>Assistant-Taste: «Öffne yallo»</li><li><em>1–10 s</em>gleiche Kette: BenQ an, Leinwand runter</li><li><em>~30 s</em>yallo läuft</li></ol></div>
+ <div class="card"><span class="btn off">Alles aus</span>
+  <ol class="t"><li><em>0 s</em>Power-Taste Strong-FB</li><li><em>1 s</em>Box Standby, CEC «Standby» an BenQ</li><li><em>2 s</em>BenQ aus, USB-Strom weg</li><li><em>~30 s</em>Leinwand fährt hoch</li></ol></div>
+</div>
+</div></section>
+
+<section class="band soft" id="setup"><div class="in">
+<h2>Einrichtung Schritt für Schritt</h2>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt" style="white-space:nowrap">0 von 0</span><button class="ghost" id="reset" type="button">Zurücksetzen</button></div>
+<ul class="cl" id="cl"></ul>
+<p class="note" style="margin-top:12px">Menünamen variieren je nach Firmware. Haken werden nur in diesem Browser gespeichert.</p>
+</div></section>
+
+<section class="band" id="varianten"><div class="in">
+<h2>Variante A reicht für das Ziel; C lohnt sich nur als Smart-Home-Basis</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Variante</th><th>Was</th><th>Kosten</th><th>Aufwand</th><th>Wirksamkeit</th><th>Risiko / Haken</th></tr></thead>
+<tbody>
+<tr class="rec"><td><b>A</b> CEC + Trigger-Kabel <span class="tag">Empfehlung</span></td><td>CEC verbindet Box und BenQ, USB-auf-3,5-mm-Kabel BenQ → vorhandenes Kabel → Elite, Button Mapper für yallo</td><td class="n">ca. CHF 25–40</td><td class="n">1–2 h</td><td>1 Taste für alles, Strong-FB oder Handy; BenQ- und Elite-FB nur noch Reserve</td><td>Voraussetzung erfüllt: BenQ-USB ist im Standby stromlos (getestet 4.12.2026)</td></tr>
+<tr><td><b>B</b> A + IR-Brücke</td><td>Broadlink RM4 mini lernt BenQ- und Elite-IR; Szene in Broadlink-App</td><td class="n">+ ca. CHF 35</td><td class="n">+1 h</td><td>Rettet A, falls USB dauernd Strom hat; Szene am Handy</td><td>Hersteller-Cloud-Konto nötig; Netflix-Start bleibt bei der Box</td></tr>
+<tr><td><b>C</b> Home Assistant</td><td>HA Green + Broadlink + Android-TV-Integration, eigene Kacheln am Handy</td><td class="n">ca. CHF 170–200</td><td class="n">½–1 Tag</td><td>Echte eigene App: Szenen, Zeitpläne, Sprachbefehle, lokal ohne Abo</td><td>Mehr Wartung; nur sinnvoll, wenn später mehr automatisiert wird (Licht, Storen, Vermietung)</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:10px">Preise sind Schätzungen Stand Dezember 2026 (Digitec/Galaxus, Amazon), vor Kauf prüfen.</p>
+</div></section>
+
+<section class="band soft" id="stoerung"><div class="in two">
+<div><h2>Wenn etwas nicht klappt</h2>
+<dl class="ts">
+<dt>BenQ geht nicht an</dt><dd>CEC im BenQ-Menü aus, oder Box steckt nicht in HDMI 1. Ersatz: BenQ «Autom. Einschalten → Signal/HDMI» aktivieren.</dd>
+<dt>BenQ geht nicht aus</dt><dd>Auf der Strong «Gerät automatisch ausschalten» (CEC) einschalten.</dd>
+<dt>Leinwand bewegt sich nicht</dt><dd>Im BenQ prüfen: QS01 = Ein. 3,5-mm-Stecker ganz einstecken; prüfen, ob USB im Betrieb Strom liefert (Handy laden). Reagiert die Leinwand nicht auf 5 V, braucht sie 12 V: dann Kabel mit 5→12-V-Wandler.</dd>
+<dt>Leinwand fährt mitten im Film hoch</dt><dd>BenQ-Energiesparmodus schaltet USB ab; Eco-/Auto-Aus im BenQ deaktivieren.</dd>
+<dt>Handy-App findet die Box nicht</dt><dd>Handy und Box im gleichen WLAN; Box einmal mit FB wecken und neu koppeln.</dd>
+</dl></div>
+<div><h2>Was die Fotos zeigen</h2>
+<p><b>Strong Leap-S3:</b> Android TV, Netzteil 12 V DC. Unterstützt HDMI-CEC und Google-Assistant-Sprachbefehle.</p>
+<p><b>BenQ (DLP, LumiExpert):</b> HDMI 1 = Strong-Box (yallo), HDMI 2 = Sonos (Audio-Rückkanal, Lautstärke über CEC mit der Strong-FB), USB-A 5 V / 1,5 A nur mit QS01 = Ein, RS-232, Audio-Out. Kein 12-V-Trigger – deshalb der USB-Umweg.</p>
+<p><b>Elite Screens:</b> Trigger-Eingang ist die RJ45-Buchse (keine 3,5-mm-Buchse); Wandschalter nutzt dieselbe Buchse. Garantie-Etikett nicht entfernen, für den Anschluss nicht nötig.</p>
+<p class="note">Genaues BenQ-Modell am Typenschild ablesen und im Status unten nachtragen.</p>
+</div>
+</div></section>
+
+<section class="band" id="ausbau"><div class="in two">
+<div><h2>Ausbau: eigene Handy-App mit Home Assistant</h2>
+<p>Erst wenn Variante A läuft und mehr gewünscht ist. Ein Handy allein kann den BenQ und die Leinwand nicht steuern (kein Infrarot im Handy, das Android-TV-Protokoll ist für Web-Apps gesperrt). Home Assistant ist die lokale Brücke; die Companion-App (gratis, Android und Mac) zeigt dann diese Szenen als Kacheln.</p>
+<p>Kauf: Home Assistant Green (ca. CHF 130), Broadlink RM4 mini (ca. CHF 35). Integrationen: «Android TV Remote» für die Strong, «Broadlink» für IR.</p>
+</div>
+<div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Script-Vorlage</h3><button class="ghost" id="cp" type="button">Kopieren</button></div>
+<pre id="yaml">script:
+  kinoabend_netflix:
+    alias: Kinoabend Netflix
+    sequence:
+      - action: remote.turn_on
+        target: {entity_id: remote.strong_leap_s3}
+        data: {activity: com.netflix.ninja}
+      # nur nötig ohne Trigger-Kabel:
+      - action: remote.send_command
+        target: {entity_id: remote.broadlink_wohnzimmer}
+        data: {device: leinwand, command: runter}
+  kino_aus:
+    alias: Kino aus
+    sequence:
+      - action: remote.turn_off
+        target: {entity_id: remote.strong_leap_s3}
+# yallo: Paketname unter Einstellungen → Apps
+# auf der Box ablesen und als activity eintragen</pre></div>
+</div></section>
+
+<section class="band soft" id="status"><div class="in">
+<h2>Status 5.12.2026</h2>
+<div class="end">
+<div class="card"><h3>Erledigt</h3><ul><li>Geräte und Anschlüsse aus Fotos bestimmt</li><li>Lösungsweg ohne Abo festgelegt</li><li>Einrichtungs-Checkliste, Varianten, Störungshilfe</li><li>USB-Test: Strom nur bei Beamer an (QS01 = Ein) → Variante A bestätigt</li><li>Anschlüsse: HDMI 1 Box, HDMI 2 Sonos; 3,5-mm-Kabel Beamer → Leinwand liegt schon (an der Leinwand nicht eingesteckt)</li><li>CEC: Box schaltet Beamer ein; Aus über Auto-Abschaltung 3 Min.</li><li>Elite-Lieferumfang gefunden: USB-Trigger-Kabel, RJ45-Trigger-Kabel, Wandschalter, IR-FB</li><li>Kabel verlötet 05.12.2026: Leinwand fährt mit dem Beamer runter ✔</li><li>Vortest bestanden: Leinwand fährt mit 5 V runter und ohne Spannung hoch; Rot = Tip, Grün = Sleeve</li></ul></div>
+<div class="card"><h3>Offen</h3><ul><li>Neutrales Google-Konto auf der Strong-Box (Gäste sehen nicht Bertrams Konto)</li><li>Button Mapper für yallo, Sonos-CEC</li><li>BenQ-Modell nachtragen</li></ul></div>
+<div class="card"><h3>Von dir zu entscheiden</h3><ul><li>RJ45 für Trigger (empfohlen) oder Wandschalter</li><li>Später Home Assistant (C) für weitere Automatisierungen?</li></ul></div>
+</div>
+</div></section>
+
+<script>
+{
+const steps=[
+["Strong: CEC einschalten","Einstellungen → Geräteeinstellungen → Eingänge → HDMI-CEC: «HDMI-Steuerung», «TV automatisch einschalten», «Gerät automatisch ausschalten» = Ein."],
+["BenQ: CEC einschalten","BenQ-FB MENU → System → Betriebseinstellungen → «BenQ HDMI Media Streaming (QS01)» = Ein (schaltet den USB-Strom frei; Meldung «Dongle nicht erkannt» nur kurz mit OK wegdrücken). Dann Anzeige → HDMI-Einstellungen: «Elektroniksteuerung» = Ein, «Einschaltverknüpfung» = Vom Gerät, «Ausschaltverknüpfung» = Vom Projektor. Reserve: System → Betriebseinstellungen → Ein-/Ausschalten → «Automatisch abschalten» = 3 Min."],
+["CEC testen","Strong-FB Power: geht der BenQ mit an und aus? Wenn nein: Box in HDMI 1, beide Geräte 30 s vom Strom, nochmals."],
+["USB-Test (entscheidet A oder B)","Erledigt 4.12.: Mit QS01 = Ein liefert USB nur bei laufendem Beamer Strom → Variante A klappt. (Ein Handy muss nach dem Wiedereinschalten neu eingesteckt werden, das Trigger-Kabel nicht.)"],
+["Kabel verlöten","Kein Zukauf. Beide Stecker des schwarzen Kabels und den Stecker des weissen Elite-Kabels abschneiden, Adern verlöten (siehe Bauplan), Schrumpfschlauch, Zugentlastung."],
+["Einbauen und testen","Weisses Kabel in BenQ-USB, RJ45 in Leinwand. Strong an → Leinwand runter; Strong aus → nach max. 3 Min. hoch."],
+["yallo auf TV-Taste legen","Auf der Strong im Play Store «Button Mapper» installieren, Bedienungshilfe erlauben, Taste «Live-TV» → App «yallo» starten. Alternativ: Assistant-Taste «Öffne yallo»."],
+["Handy als Fernbedienung","App «Google TV» (Android/iPhone) → Fernbedienung → Strong koppeln (Code am Bild). Power und App-Start gehen dann vom Handy."],
+["Gesamttest und Übergabe","Netflix-Taste, TV-Taste, Power je 1× testen; Samira kurz zeigen. BenQ- und Elite-FB als Reserve in die Schublade."]
+];
+const K="hk-setup-261204";let st={};
+try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){st={}}
+const ul=document.getElementById("cl"),esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const render=()=>{
+ ul.innerHTML=steps.map((s,i)=>`<li class="${st[i]?"done":""}"><input type="checkbox" id="s${i}" ${st[i]?"checked":""}><label for="s${i}"><b>${i+1}. ${esc(s[0])}</b><small>${esc(s[1])}</small></label></li>`).join("");
+ const n=steps.filter((_,i)=>st[i]).length;
+ document.getElementById("pbar").style.width=(n/steps.length*100)+"%";
+ document.getElementById("ptxt").textContent=n+" von "+steps.length;
+};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+ul.addEventListener("change",e=>{const i=+e.target.id.slice(1);st[i]=e.target.checked;save();render();document.getElementById("s"+i)?.focus()});
+document.getElementById("reset").addEventListener("click",()=>{st={};save();render()});
+document.getElementById("cp").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(document.getElementById("yaml").textContent);e.target.textContent="Kopiert"}catch(x){e.target.textContent="Bitte markieren"}setTimeout(()=>e.target.textContent="Kopieren",2000)});
+render();
+}
+</script>
+<!--pwa-->
+<link rel="stylesheet" href="../theme/aava.css"><link rel="stylesheet" href="theme.css?v=2026-12-08a">
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
+<!--/pwa-->
+</body>
+</html>

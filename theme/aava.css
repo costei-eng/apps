@@ -1,0 +1,28 @@
+/* Gemeinsames Design aller Apps – angelehnt an aava.ch.
+   Farben und Schrift nur hier ändern. */
+@import url("https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Inter:wght@400;500;600&display=swap");
+:root{
+  --aa-accent:#7f715c;   /* Taupe */
+  --aa-accent-d:#5f5444; /* Taupe dunkel (Links, Text auf hell) */
+  --aa-sand:#a8977b;
+  --aa-sand-l:#eceae5;   /* heller Sandton */
+  --aa-text:#3f4245;
+  --aa-head:#111518;
+  --aa-muted:#6f7275;
+  --aa-bg:#f4f4f5;
+  --aa-card:#ffffff;
+  --aa-line:#e2e2e4;
+  --aa-red:#9b3b2e;
+  --aa-ok:#3d7a4f;
+  --aa-warn:#b07d00;
+  --aa-font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --aa-head-font:"Cardo",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+html,body{background:var(--aa-bg)!important;color:var(--aa-text);font-family:var(--aa-font)!important}
+h1,h2,h3{font-family:var(--aa-head-font)!important;font-weight:400!important;letter-spacing:0!important;color:var(--aa-head)}
+a{color:var(--aa-accent-d)}
+/* Leiste oben: zurück zur App-Übersicht */
+.aa-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px max(12px,env(safe-area-inset-left));padding-top:calc(8px + env(safe-area-inset-top));background:rgba(244,244,245,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--aa-line);font:500 14px var(--aa-font)}
+.aa-bar a{color:var(--aa-text);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.aa-bar b{font:400 18px var(--aa-head-font);color:var(--aa-head);margin-left:auto}

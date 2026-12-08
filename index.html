@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bertrams Apps</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7f715c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="theme/aava.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 var(--aa-font)}
+.wrap{max-width:860px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 16px 48px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--aa-muted);margin:0}
+h1{font-size:clamp(2rem,7vw,2.8rem);margin:.15em 0 .5em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.app{display:grid;gap:8px;justify-items:start;background:var(--aa-card);border:1px solid var(--aa-line);padding:16px;text-decoration:none;color:var(--aa-text);min-height:150px}
+.app:hover,.app:focus-visible{border-color:var(--aa-accent);outline:none}
+.app img{width:56px;height:56px}
+.app b{font:400 1.25rem/1.15 var(--aa-head-font);color:var(--aa-head)}
+.app span{font-size:.88rem;color:var(--aa-muted)}
+details{margin-top:28px;background:var(--aa-card);border:1px solid var(--aa-line)}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px}
+details div{padding:0 16px 14px}
+details ol{padding-left:1.2em;margin:.3em 0 1em}
+.note{font-size:.88rem;color:var(--aa-muted);margin-top:18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <p class="eyebrow">Privat · eigene Werkzeuge</p>
+ <h1>Meine Apps</h1>
+ <nav class="grid" aria-label="Apps">
+  <a class="app" href="bordbuch/"><img src="bordbuch/icons/icon-192.png" alt=""><b>Bordbuch Hymer</b><span>Wartung, Anleitungen, Historie</span></a>
+  <a class="app" href="kueche/"><img src="kueche/icons/icon-192.png" alt=""><b>Vegane Wochenküche</b><span>Wochenplan, Einkaufsliste</span></a>
+  <a class="app" href="heimkino/"><img src="heimkino/icons/icon-192.png" alt=""><b>Heimkino</b><span>Einrichtung, Störungen</span></a>
+  <a class="app" href="hitjahr/"><img src="hitjahr/icons/icon-192.png" alt=""><b>Hitjahr</b><span>Musik-Quiz mit Spotify</span></a>
+ </nav>
+
+ <details open>
+  <summary>Als App installieren</summary>
+  <div>
+   <b>Android (Chrome)</b>
+   <ol><li>App oben antippen und öffnen.</li><li>Menü ⋮ → «App installieren» (oder «Zum Startbildschirm hinzufügen»).</li><li>Jede App einzeln installieren – sie erscheint mit eigenem Symbol.</li></ol>
+   <b>Mac</b>
+   <ol><li>Chrome oder Edge: in der Adressleiste das Symbol «Installieren» ⊕ klicken.</li><li>Safari: Ablage → «Zum Dock hinzufügen».</li></ol>
+  </div>
+ </details>
+ <p class="note">Läuft auch offline. Häkchen und Wochenplan werden pro Gerät gespeichert. Bordbuch-Einträge: Foto oder Notiz an Claude, dann erscheinen sie auf allen Geräten.</p>
+</main>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+[
+ {
+  "datum": "2026-11-12",
+  "bereich": "Elektrik",
+  "text": "Starterbatterie mit externem Ladegerät voll geladen (vorher 12,0 V)",
+  "kosten": ""
+ },
+ {
+  "datum": "2026-11-09",
+  "bereich": "Elektrik",
+  "text": "Varta mit Ective geladen, nach ca. 1,3 h in Erhaltung (13,7 V)",
+  "kosten": ""
+ },
+ {
+  "datum": "2026-11-05",
+  "bereich": "Elektrik",
+  "text": "Messprotokoll Landstrom/Solar: Überspannungsfehler nicht reproduziert; Varta tiefentladen bei 11,6 V festgestellt",
+  "kosten": ""
+ },
+ {
+  "datum": "2026-07-22",
+  "bereich": "Fahrzeug",
+  "text": "Freiwillige Fahrzeugprüfung (MFK) StVA Zürich, Albisgütli: bestanden mit kleinen Mängeln (Ölverlust Bereich Turbolader-Rücklauf, Nebelschlussleuchte hinten defekt, Anhänger am Innenspiegel) · 174'158 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2026-07-22",
+  "bereich": "Fahrzeug",
+  "text": "Wägung StVA Zürich: vorne 1350 kg, hinten 1960 kg, total 3310 kg",
+  "kosten": ""
+ },
+ {
+  "datum": "2026-07-22",
+  "bereich": "Gas",
+  "text": "Periodische Gasprüfung (Lorenz Nutzfahrzeuge AG, Lyssach): Dichtheit 150 mbar/20 min, Druckregler und Schlauch 2022; Kocher Smev, Kühlschrank Dometic, Truma Combi in Ordnung. Gültig bis 31.07.2029 (Vignette C-000 194 883) · 174'054 km",
+  "kosten": "200.00"
+ },
+ {
+  "datum": "2026-07-22",
+  "bereich": "Fahrzeug",
+  "text": "2 neue Reifen hinten Continental 215/75 R16 C 116R montiert (alte Hinterreifen Jahrgang 2013, rissig) – Lorenz Nutzfahrzeuge AG",
+  "kosten": "865.60"
+ },
+ {
+  "datum": "2026-07-22",
+  "bereich": "Fahrzeug",
+  "text": "Neue Zulassung auf Bertram Henning, Kontrollschild ZH, Versicherung Helvetia ab 20.07.2026",
+  "kosten": ""
+ },
+ {
+  "datum": "2026-07-07",
+  "bereich": "Fahrzeug",
+  "text": "Abgaswartung Diesel (Garage 75 D. Bigler, Belp): Trübung 2,06, Leerlauf 830, Abregeldrehzahl 4550 · 174'012 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2026-06-17",
+  "bereich": "Fahrzeug",
+  "text": "Rostreparatur (1.–15.6.): Unterboden entrostet und behandelt, Kotflügel vorne links und rechts mit Blech geschweisst, Stossstange hinten und 2 Alu-Leisten ausgebeult, Velo-Träger-Gestänge neu gebohrt (M6), Gummidichtung Motorhaube ersetzt, 3 Wischerblätter neu, Scheinwerfer eingestellt. 55¾ h Arbeit (CHF 3'000 nach Rabatt) + Material CHF 411.90",
+  "kosten": "3'411.90"
+ },
+ {
+  "datum": "2025-12-12",
+  "bereich": "Innenraum",
+  "text": "Gardinen-, Deko- und Polsterstoff sowie Kurzwaren für Vorhänge und Bezüge (Stoffhaus Berlin), € 783.10",
+  "kosten": "~730"
+ },
+ {
+  "datum": "2025-11-05",
+  "bereich": "Fahrzeug",
+  "text": "Kauf über tutti.ch vom Vorbesitzer Martin Stucki (Kontakt 05.11.2025; genaues Kaufdatum ergänzen)",
+  "kosten": ""
+ },
+ {
+  "datum": "2024-03-27",
+  "bereich": "Fahrzeug",
+  "text": "Fahrzeugprüfung (MFK) StVA Zürich, Bülach, mit Nachkontrolle (Vorbesitzer)",
+  "kosten": ""
+ },
+ {
+  "datum": "2023-03-20",
+  "bereich": "Fahrzeug",
+  "text": "Abgaswartung (Garage Hirschi AG, Uetendorf) · 158'700 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2022-07-14",
+  "bereich": "Gas",
+  "text": "Gasprüfung Ruchti AG, Steffisburg: Anlage in Ordnung, neuer Druckregler 30 mbar (2022), Schlauch bis 2032 · 156'173 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2020-09-25",
+  "bereich": "Fahrzeug",
+  "text": "Abgaswartung (Garage Hirschi AG, Uetendorf) · 152'379 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2018-07-13",
+  "bereich": "Fahrzeug",
+  "text": "Abgaswartung Diesel, Niveaukontrolle Motorraum (Autohaus von Känel, Frutigen) · 139'868 km",
+  "kosten": "89.35"
+ },
+ {
+  "datum": "2018-06-07",
+  "bereich": "Fahrzeug",
+  "text": "Inspektion nach Fiat-Serviceplan mit Öl-, Öl- und Luftfilterwechsel, Bremsflüssigkeit; Bremsscheiben und -beläge vorne neu; Anschlagpuffer hinten, Signalhorn und Wischerblatt ersetzt; Frontscheibe neu abgedichtet; 2 neue Reifen (Continental Van Contact); MFK-Vorbereitung (Autohaus von Känel) · 139'771 km",
+  "kosten": "4'659.25"
+ },
+ {
+  "datum": "2015-07-31",
+  "bereich": "Fahrzeug",
+  "text": "Zahnriemen ersetzt (Serviceheft-Eintrag Autohaus von Känel) · 118'202 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2015-06-30",
+  "bereich": "Fahrzeug",
+  "text": "Zahnriemen, Keilrippenriemen, Spann- und Umlenkrollen ersetzt; gesetzliche Abgasmessung (Autohaus von Känel) · 118'136 km",
+  "kosten": "1'176.65"
+ },
+ {
+  "datum": "2015-06-29",
+  "bereich": "Fahrzeug",
+  "text": "Intervallservice nach Fiat-Serviceplan, Luftfilter, Wischerblätter, Öl, Bremsflüssigkeit; Handbremsseile ersetzt, Bremsen hinten gereinigt; Rücklaufleitung Servolenkung neu angefertigt; Halterung Auspufftopf geschweisst; Heizungsrohr am Unterboden befestigt, Unterbodenschutz ausgebessert; MFK-Vorbereitung (Autohaus von Känel) · 118'136 km",
+  "kosten": "3'968.70"
+ },
+ {
+  "datum": "2014-03-18",
+  "bereich": "Gas",
+  "text": "Gasprüfung Caravan-Control-Service Ruchti AG: Anlage in Ordnung",
+  "kosten": ""
+ },
+ {
+  "datum": "2013-08-16",
+  "bereich": "Fahrzeug",
+  "text": "Wartung über 100'000 km, Dieselfilter ersetzt (Autohaus von Känel) · 104'512 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2011-04-06",
+  "bereich": "Fahrzeug",
+  "text": "Ölwechsel, Luftfilter ersetzt (Beutler Hans Diesel-Service, Heimenschwand) · 84'301 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2010-05-25",
+  "bereich": "Fahrzeug",
+  "text": "Wartung 75'000 km mit Ölservice (Beutler Hans Diesel-Service) · 75'761 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2009-05-10",
+  "bereich": "Fahrzeug",
+  "text": "Wartung 60'000 km, Dieselfilter und Bremsflüssigkeit ersetzt (Beutler Hans Diesel-Service) · 66'420 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2007-03-29",
+  "bereich": "Fahrzeug",
+  "text": "Wartung 45'000 km (Schönenberger Nutzfahrzeuge AG, Gossau) · 44'581 km",
+  "kosten": ""
+ },
+ {
+  "datum": "2006-05-01",
+  "bereich": "Fahrzeug",
+  "text": "Wartung 30'000 km, Zahnriemen ersetzt (Schönenberger Nutzfahrzeuge AG, Gossau) · 42'000 km (Serviceheft: 5.06)",
+  "kosten": ""
+ },
+ {
+  "datum": "2001-01-01",
+  "bereich": "Fahrzeug",
+  "text": "Motorölwechsel (Garage Bosshardt AG, Fällanden) · 22'000 km (Datum im Serviceheft schlecht lesbar, ca. 2001)",
+  "kosten": ""
+ },
+ {
+  "datum": "1998-12-30",
+  "bereich": "Fahrzeug",
+  "text": "Wartung 15'000 km, Öl und Filter (Garage Wagner, Uster) · 11'000 km",
+  "kosten": ""
+ },
+ {
+  "datum": "1997-05-29",
+  "bereich": "Fahrzeug",
+  "text": "Grundwartung 1000–1500 km, Öl und Filter (Garage Wagner, Uster) · 2'246 km",
+  "kosten": ""
+ },
+ {
+  "datum": "1997-04-01",
+  "bereich": "Fahrzeug",
+  "text": "1. Inverkehrsetzung im Kanton Zürich",
+  "kosten": ""
+ },
+ {
+  "datum": "2024-07-15",
+  "bereich": "Elektrik",
+  "text": "campingfisch gmbh, Zäziwil: Aufbaubatterie 95 Ah neu, 3 USB-A/C-Steckdosen, Sicherungshalter, Elektrik umgebaut; Wasserleck gesucht (Warmwasseranschluss rechts); Kabel Leuchte hinten rechts · 162'693 km",
+  "kosten": "1'630.70"
+ },
+ {
+  "datum": "2024-05-15",
+  "bereich": "Fahrzeug",
+  "text": "Carrosserie Kreuzstrasse, Oberglatt: Starterbatterie und Dieselfilter ersetzt · 162'128 km",
+  "kosten": "589.10"
+ },
+ {
+  "datum": "2024-03-27",
+  "bereich": "Fahrzeug",
+  "text": "Carrosserie Kreuzstrasse, Oberglatt: MFK-Vorbereitung und Vorführung Bülach; Bremsleitungen vorne teilweise neu; Stossdämpfer vorne ersetzt; Chassis-Halterungen verstärkt; 2 Reifen vorne Barum 215/75 R16; Glühlampen · 159'275 km",
+  "kosten": "4'274.80"
+ },
+ {
+  "datum": "2026-12-08",
+  "bereich": "Fahrzeug",
+  "text": "MFK-Mängel vom 22.07.2026: Ölverlust Turbolader und Innenspiegel erledigt (Ramadan, Beleg folgt); Nebelschlussleuchte noch offen. Duschwanne-Reparatur fast fertig",
+  "kosten": ""
+ }
+]

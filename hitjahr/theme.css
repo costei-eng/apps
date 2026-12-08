@@ -1,0 +1,25 @@
+/* Hitjahr im hellen aava-Stil */
+:root{--bg:var(--aa-bg);--panel:var(--aa-card);--ink:var(--aa-text);--mut:var(--aa-muted);--cy:var(--aa-accent);--rd:var(--aa-red);--ok:var(--aa-ok);color-scheme:light}
+body{background:var(--aa-bg)!important;font-family:var(--aa-font)!important}
+h1{font-family:var(--aa-head-font)!important;color:var(--aa-head)!important;text-shadow:none!important;font-size:40px}
+button,.btn{color:#fff!important;font-family:var(--aa-font)!important;border-radius:0!important}
+.ghost{color:var(--aa-text)!important;border-color:var(--aa-line)!important;background:transparent!important}
+.green{background:var(--aa-ok)!important}
+input{background:#fff!important;color:var(--aa-text)!important;border-color:var(--aa-line)!important;border-radius:0!important}
+.panel,.chip,.card,.sc,.tc,.verdict{border-radius:0!important;border-color:var(--aa-line)!important}
+.chip,.sc,.tc{background:#fff!important}
+.card{background:#fff!important}
+.card.rev{box-shadow:0 6px 24px rgba(17,21,24,.08)!important}
+.chip.on{box-shadow:none!important;border-color:var(--aa-accent)!important}
+.q,.year,.sc .y,.tc b,.win .year{font-family:var(--aa-head-font)!important;text-shadow:none!important;color:var(--aa-accent)!important}
+.tit{color:var(--aa-text)!important}.art{color:var(--aa-head)}
+.prow button,.steal button,.mini{background:var(--aa-sand-l)!important;color:var(--aa-text)!important}
+.steal button.act{background:var(--aa-red)!important;color:#fff!important}
+.gap{border-color:var(--aa-sand)!important;color:var(--aa-muted)!important;background:transparent!important;border-radius:0!important}
+.gap.me{background:var(--aa-accent)!important;color:#fff!important}
+.gap.op{background:var(--aa-red)!important;color:#fff!important}
+.eq i{background:repeating-linear-gradient(to top,var(--aa-sand) 0 10px,transparent 10px 15px)!important}
+.okc{background:#e3efe6!important;color:var(--aa-ok)!important}.noc{background:#f1dfda!important;color:var(--aa-red)!important}
+#pbar{background:rgba(244,244,245,.97)!important;border-top-color:var(--aa-line)!important}
+#mask{background:var(--aa-sand-l)!important;color:var(--aa-muted)!important}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline-color:var(--aa-accent)!important}

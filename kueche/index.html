@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vegane Wochenküche</title>
+<meta name="claude:search" content="Handy-Seite mit 20 veganen Rezepten, alle in höchstens 30 Minuten gekocht. Man wählt Gerichte für die Woche, stellt die Portionen ein und erhält eine Einkaufsliste nach Laden getrennt zum Abhaken. Grüner Kopf, Rezeptkarten mit Filter nach Küche, ähnlich einem Wochenplaner oder Menüplan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, praktisch, Küchenzettel am Kühlschrank
+   IDEA: Rezeptkarten-Box + Einkaufszettel
+   PICTURE: der Wochenplan selbst, oben, mit Tageskarten
+   COLOUR/TYPE: Basilikumgrün dominant, Weiss, Tomatenrot Akzent; Familjen Grotesk + Inter
+   LAYOUT: Kopf, Tabs (Woche/Rezepte/Einkauf), eine Spalte, Handy zuerst */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a14);--ink:light-dark(#14241b,#e8f0ea);--mut:light-dark(#5b6b61,#9db0a3);--g:#1f5a3c;--gl:light-dark(#e7f1ea,#183526);--r:#e0482f;--line:light-dark(#dde6df,#26402f);--card:light-dark(#fff,#132219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+</style>
+<!--pwa-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7f715c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Küche">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="../theme/aava.css">
+<!--/pwa-->
+</head>
+<body><!--pwa--><div class="aa-bar"><a href="../">‹ Alle Apps</a><b>Küche</b></div><!--/pwa-->
+<style>
+header{background:var(--g);color:#fff;padding:22px 0 0}
+header h1{font-size:clamp(30px,7vw,44px)}
+header p{margin:6px 0 16px;color:#d4e8da;font-size:15px}
+nav{display:flex;gap:4px}
+nav button{flex:1;min-height:46px;border:0;border-radius:12px 12px 0 0;background:transparent;color:#d4e8da;font-weight:600}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:11px;background:var(--r);color:#fff;font-size:13px}
+</style>
+<header><div class="wrap">
+<h1>Vegane Wochenküche</h1>
+<p>20 Gerichte · max. 30 Minuten · Einkauf bei Denner und Migros</p>
+<nav role="tablist">
+<button role="tab" id="t-woche" data-v="woche">Woche<span class="n" id="cw">0</span></button>
+<button role="tab" id="t-rezepte" data-v="rezepte">Rezepte</button>
+<button role="tab" id="t-einkauf" data-v="einkauf">Einkauf</button>
+</nav></div></header>
+
+<style>
+main{padding:18px 0 60px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--g);background:transparent;color:var(--ink);font-weight:600}
+.btn.p{background:var(--g);color:#fff}
+.btn.r{border-color:var(--r);color:var(--r)}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.pers{display:flex;align-items:center;gap:6px;margin-left:auto}
+.pers button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--g);background:transparent;color:var(--ink);font-size:20px}
+.pers b{min-width:64px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.card .hd{display:flex;gap:12px;align-items:center;padding:12px 14px;width:100%;border:0;background:none;color:inherit;text-align:left}
+.dot{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.k-it{background:#2f7d4f}.k-as{background:#c2552d}.k-or{background:#b08417}.k-ch{background:#4b6fa8}
+.card h3{font-size:18px}.meta{color:var(--mut);font-size:14px}
+.tm{margin-left:auto;white-space:nowrap;font-weight:600;color:var(--g)}
+:root[data-theme=dark] .tm{color:#7fd1a0}
+.bd{padding:0 14px 14px;border-top:1px solid var(--line)}
+.bd ul{padding-left:18px;margin:10px 0}.bd ol{padding-left:20px;margin:10px 0}
+.bd li{margin:3px 0}.q{font-weight:600;white-space:nowrap}
+.st{font-size:12px;padding:1px 7px;border-radius:9px;margin-left:6px;background:var(--gl);color:var(--mut)}
+.day{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.day .d{font-family:"Familjen Grotesk",sans-serif;font-size:22px;font-weight:700;color:var(--g)}
+:root[data-theme=dark] .day .d{color:#7fd1a0}
+.x{width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:22px}
+.empty{padding:28px 16px;text-align:center;color:var(--mut);background:var(--gl);border-radius:14px}
+.shop h2{font-size:22px;margin:20px 0 6px;display:flex;align-items:center;gap:8px}
+.shop h2 .tag{font-size:13px;color:#fff;padding:2px 10px;border-radius:10px}
+.tD{background:#e30613}.tM{background:#ff6600}.tV{background:#6b7a70}
+.it{display:flex;gap:12px;align-items:center;min-height:46px;padding:4px 0;border-bottom:1px solid var(--line)}
+.it input{width:24px;height:24px;accent-color:var(--g);flex:none}
+.it label{flex:1;display:flex;gap:10px}.it .q{margin-left:auto}
+.it.done label{text-decoration:line-through;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<main class="wrap">
+<section id="v-woche"></section>
+<section id="v-rezepte" hidden></section>
+<section id="v-einkauf" hidden></section>
+<p class="note">Zuordnung Denner/Migros: wo das Produkt sicher erhältlich ist. Currypaste, Gnocchi und Rösti: Etikett auf «vegan» prüfen.</p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const K={it:'Italien',as:'Asien',or:'Orient/Mexiko',ch:'Schweiz'};
+// Zutat: Name|Menge (2 Pers.)|Einheit|Laden D=Denner M=Migros V=Vorrat
+const R=[
+{id:'aglio',n:'Spaghetti aglio e olio mit Cherrytomaten',k:'it',t:20,z:['Spaghetti|200|g|D','Knoblauch|3|Zehe|D','Cherrytomaten|250|g|D','Rucola|50|g|D','Hefeflocken|2|EL|M','Olivenöl|4|EL|V','Chiliflocken|1|TL|V'],s:['Spaghetti al dente kochen.','Knoblauch in Scheiben, mit Chili im Öl sanft anziehen, Tomaten halbiert dazu, 3 Min. schwenken.','Pasta mit etwas Kochwasser in die Pfanne, Rucola und Hefeflocken unterheben.']},
+{id:'ceci',n:'Pasta e ceci',k:'it',t:25,z:['kleine Pasta (Ditalini)|160|g|D','Kichererbsen|1|Dose|D','Passierte Tomaten|200|g|D','Zwiebel|1|Stk|D','Knoblauch|2|Zehe|D','Rosmarin|1|Zweig|M','Gemüsebouillon|6|dl|V','Olivenöl|2|EL|V'],s:['Zwiebel, Knoblauch, Rosmarin in Öl dünsten.','Kichererbsen (abgespült), Tomaten, Bouillon zugeben, ein Drittel der Kichererbsen zerdrücken.','Pasta direkt im Topf 10–12 Min. garen, sämig rühren, mit Olivenöl servieren.']},
+{id:'risotto',n:'Champignon-Risotto',k:'it',t:30,z:['Risottoreis|160|g|D','Champignons|250|g|D','Zwiebel|1|Stk|D','Hefeflocken|2|EL|M','Vegane Butter|1|EL|M','Weisswein|1|dl|V','Gemüsebouillon|8|dl|V','Olivenöl|2|EL|V'],s:['Pilze in Scheiben scharf anbraten, beiseite.','Zwiebel dünsten, Reis glasig, mit Wein ablöschen.','Bouillon nach und nach zugeben, 18 Min. rühren; Pilze, Butter, Hefeflocken unterziehen.']},
+{id:'bolo',n:'Penne mit Linsen-Bolognese',k:'it',t:25,z:['Penne|200|g|D','Rote Linsen|100|g|M','Rüebli|1|Stk|D','Zwiebel|1|Stk|D','Passierte Tomaten|400|g|D','Tomatenpüree|1|EL|D','Olivenöl|2|EL|V','Oregano|1|TL|V'],s:['Zwiebel und Rüebli fein gewürfelt in Öl dünsten, Tomatenpüree kurz mitrösten.','Linsen, passierte Tomaten, 2 dl Wasser, Oregano zugeben, 15 Min. köcheln.','Penne kochen und mit der Sauce mischen.']},
+{id:'gnocchi',n:'Pfannen-Gnocchi mit Spinat',k:'it',t:15,z:['Kartoffelgnocchi|500|g|D','Blattspinat|150|g|D','Cherrytomaten|250|g|D','Knoblauch|2|Zehe|D','Hefeflocken|2|EL|M','Olivenöl|3|EL|V'],s:['Gnocchi ungekocht in Öl 6–8 Min. goldbraun braten.','Knoblauch und halbierte Tomaten 2 Min. mitbraten.','Spinat zusammenfallen lassen, mit Hefeflocken bestreuen.']},
+{id:'pesto',n:'Fusilli mit Rucola-Pesto und weissen Bohnen',k:'it',t:20,z:['Fusilli|200|g|D','Rucola|80|g|D','Baumnüsse|40|g|D','Weisse Bohnen|1|Dose|M','Zitrone|1|Stk|D','Knoblauch|1|Zehe|D','Olivenöl|5|EL|V'],s:['Fusilli kochen.','Rucola, Nüsse, Knoblauch, Zitronensaft, Öl und etwas Kochwasser fein mixen.','Pasta, Pesto und abgespülte Bohnen mischen.']},
+{id:'minestrone',n:'Schnelle Minestrone',k:'it',t:30,z:['Rüebli|1|Stk|D','Zucchetti|1|Stk|D','Lauch|1|Stk|D','Weisse Bohnen|1|Dose|M','Gehackte Tomaten|1|Dose|D','kleine Pasta (Ditalini)|80|g|D','Gemüsebouillon|8|dl|V','Olivenöl|2|EL|V'],s:['Gemüse klein würfeln, in Öl 5 Min. dünsten.','Tomaten und Bouillon zugeben, 10 Min. köcheln.','Pasta und Bohnen zugeben, 8 Min. fertig garen.']},
+{id:'thai',n:'Rotes Thai-Curry mit Tofu',k:'as',t:25,z:['Tofu nature|250|g|M','Kokosmilch|4|dl|D','Rote Currypaste (vegan)|2|EL|M','Peperoni|1|Stk|D','Broccoli|300|g|D','Jasminreis|150|g|D','Limette|1|Stk|M','Rapsöl|2|EL|V'],s:['Reis aufsetzen. Tofu würfeln und in Öl knusprig braten.','Currypaste kurz anrösten, Kokosmilch zugeben, Gemüse 6 Min. darin garen.','Tofu zugeben, mit Limettensaft abschmecken.']},
+{id:'erdnuss',n:'Erdnuss-Nudeln mit Gurke',k:'as',t:15,z:['Reisnudeln|200|g|M','Erdnussbutter|3|EL|D','Sojasauce|3|EL|M','Limette|1|Stk|M','Gurke|1|Stk|D','Frühlingszwiebeln|1|Bund|M','Chiliflocken|1|TL|V'],s:['Nudeln nach Packung garen, kalt abspülen.','Erdnussbutter, Sojasauce, Limettensaft, Chili und 4 EL warmes Wasser glatt rühren.','Mit Gurkenstiften und Frühlingszwiebeln mischen.']},
+{id:'fried',n:'Gebratener Reis mit Tofu-Rührei',k:'as',t:20,z:['Jasminreis|150|g|D','Tofu nature|200|g|M','Erbsen tiefgekühlt|150|g|D','Rüebli|1|Stk|D','Frühlingszwiebeln|1|Bund|M','Sojasauce|3|EL|M','Kurkuma|0.5|TL|V','Rapsöl|3|EL|V'],s:['Reis kochen (am besten vom Vortag).','Tofu zerbröseln, mit Kurkuma als «Rührei» braten, beiseite.','Gemüse anbraten, Reis zugeben, mit Sojasauce würzen, Tofu und Zwiebeln unterheben.']},
+{id:'dal',n:'Dal mit roten Linsen und Spinat',k:'as',t:25,z:['Rote Linsen|150|g|M','Kokosmilch|2|dl|D','Gehackte Tomaten|1|Dose|D','Zwiebel|1|Stk|D','Ingwer|20|g|M','Blattspinat|100|g|D','Basmatireis|150|g|D','Currypulver|2|TL|V','Rapsöl|2|EL|V'],s:['Reis aufsetzen. Zwiebel und Ingwer dünsten, Curry kurz mitrösten.','Linsen, Tomaten, Kokosmilch und 3 dl Wasser 15 Min. köcheln.','Spinat unterziehen, salzen, mit Reis servieren.']},
+{id:'teriyaki',n:'Teriyaki-Tofu mit Broccoli',k:'as',t:25,z:['Tofu nature|250|g|M','Sojasauce|4|EL|M','Ahornsirup|2|EL|M','Ingwer|15|g|M','Knoblauch|1|Zehe|D','Broccoli|300|g|D','Jasminreis|150|g|D','Sesam|1|EL|M','Rapsöl|2|EL|V'],s:['Reis aufsetzen, Broccoli 4 Min. dämpfen.','Tofuscheiben goldbraun braten.','Sojasauce, Sirup, Ingwer, Knoblauch zugeben, einkochen bis glänzend; mit Sesam bestreuen.']},
+{id:'falafel',n:'Falafel-Bowl mit Hummus',k:'or',t:20,z:['Falafel (vegan)|1|Pkg|M','Hummus|200|g|D','Couscous|150|g|D','Gurke|1|Stk|D','Cherrytomaten|250|g|D','Zitrone|1|Stk|D','Olivenöl|2|EL|V'],s:['Couscous mit gleicher Menge heissem Salzwasser übergiessen, 5 Min. quellen.','Falafel nach Packung in der Pfanne oder im Ofen erwärmen.','Bowls mit Couscous, Gemüse, Hummus, Falafel, Zitrone und Öl anrichten.']},
+{id:'chili',n:'Chili sin Carne',k:'or',t:30,z:['Kidneybohnen|1|Dose|D','Mais|1|Dose|D','Gehackte Tomaten|1|Dose|D','Zwiebel|1|Stk|D','Peperoni|1|Stk|D','Jasminreis|150|g|D','Kreuzkümmel|1|TL|V','Paprikapulver|2|TL|V','Rapsöl|2|EL|V'],s:['Reis aufsetzen. Zwiebel und Peperoni anbraten, Gewürze kurz mitrösten.','Tomaten, Bohnen und Mais zugeben, 15 Min. köcheln.','Abschmecken, mit Reis servieren.']},
+{id:'tacos',n:'Tacos mit schwarzen Bohnen und Avocado',k:'or',t:20,z:['Weizentortillas|6|Stk|D','Schwarze Bohnen|1|Dose|M','Avocado|2|Stk|D','Mais|1|Dose|D','Salsa|1|Glas|D','Limette|1|Stk|M','Kreuzkümmel|1|TL|V'],s:['Bohnen mit Kreuzkümmel und etwas Wasser erwärmen, grob zerdrücken.','Avocado mit Limettensaft und Salz zerdrücken.','Tortillas in der trockenen Pfanne wärmen, mit Bohnen, Mais, Avocado, Salsa füllen.']},
+{id:'taboule',n:'Taboulé mit Kichererbsen',k:'or',t:20,z:['Couscous|150|g|D','Kichererbsen|1|Dose|D','Petersilie|1|Bund|D','Gurke|1|Stk|D','Tomaten|2|Stk|D','Zitrone|1|Stk|D','Olivenöl|4|EL|V'],s:['Couscous mit heissem Salzwasser quellen lassen, auflockern.','Petersilie fein hacken, Gemüse würfeln, Kichererbsen abspülen.','Alles mit Zitronensaft, Öl, Salz und Pfeffer mischen.']},
+{id:'suesskart',n:'Süsskartoffel-Kichererbsen-Pfanne mit Tahini',k:'or',t:30,z:['Süsskartoffeln|500|g|D','Kichererbsen|1|Dose|D','Blattspinat|100|g|D','Tahini|2|EL|M','Zitrone|1|Stk|D','Kreuzkümmel|1|TL|V','Olivenöl|3|EL|V'],s:['Süsskartoffeln in 1,5-cm-Würfel, zugedeckt in Öl 15 Min. braten.','Kichererbsen und Kreuzkümmel zugeben, 5 Min. knusprig braten, Spinat zufügen.','Tahini mit Zitronensaft und Wasser verrühren, darüberträufeln.']},
+{id:'aelpler',n:'Vegane Älplermagronen',k:'ch',t:30,z:['Hörnli|200|g|D','Kartoffeln|300|g|D','Zwiebel|2|Stk|D','Hafer-Kochcreme|2.5|dl|M','Hefeflocken|3|EL|M','Apfelmus|1|Glas|D','Rapsöl|2|EL|V','Muskat|1|Prise|V'],s:['Kartoffeln würfeln, mit den Hörnli im selben Topf 10–12 Min. kochen.','Zwiebelringe in Öl langsam goldbraun braten.','Abgiessen, Kochcreme, Hefeflocken, Muskat unterrühren; mit Zwiebeln und Apfelmus servieren.']},
+{id:'roesti',n:'Rösti mit Pilzrahm',k:'ch',t:30,z:['Rösti (Packung)|500|g|D','Champignons|250|g|D','Zwiebel|1|Stk|D','Hafer-Kochcreme|2.5|dl|M','Petersilie|1|Bund|D','Rapsöl|3|EL|V'],s:['Rösti in Öl beidseitig je 8 Min. goldbraun braten.','Zwiebel und Pilze anbraten, Kochcreme zugeben, 3 Min. einkochen.','Mit Petersilie, Salz und Pfeffer abschmecken.']},
+{id:'lauch',n:'Lauch-Kartoffel-Suppe mit Räuchertofu',k:'ch',t:30,z:['Lauch|1|Stk|D','Kartoffeln|400|g|D','Räuchertofu|200|g|M','Hafer-Kochcreme|1|dl|M','Gemüsebouillon|8|dl|V','Rapsöl|2|EL|V'],s:['Lauch in Ringen und Kartoffelwürfel 3 Min. dünsten, Bouillon zugeben, 15 Min. köcheln.','Räuchertofu würfeln und knusprig braten.','Suppe pürieren, Kochcreme zugeben, mit Tofuwürfeln servieren.']}
+];
+const ST={D:'Denner',M:'Migros',V:'Vorrat prüfen'};
+const TAGE=['Mo','Di','Mi','Do','Fr','Sa','So'];
+const WHOLE=['Stk','Dose','Bund','Pkg','Glas','Zehe','Zweig','Prise'];
+let S={v:'woche',w:[],p:2,f:'',done:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('vwk')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('vwk',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const fq=(q,u)=>{if(WHOLE.includes(u))return String(Math.ceil(q*2)/2).replace('.',',');if(u==='g')return String(Math.round(q/10)*10||Math.round(q));return String(Math.round(q*10)/10).replace('.',',')};
+const parse=s=>{const[a,b,c,d]=s.split('|');return{n:a,q:+b,u:c,s:d}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
+const pers=()=>`<div class="pers"><button data-a="pm" aria-label="weniger Personen">−</button><b>${S.p} Pers.</b><button data-a="pp" aria-label="mehr Personen">+</button></div>`;
+const open=new Set();
+function card(r){const f=S.p/2,o=open.has(r.id),inW=S.w.includes(r.id);
+return `<div class="card"><button class="hd" data-a="tog" data-id="${r.id}" aria-expanded="${o}"><span class="dot k-${r.k}">${r.k.toUpperCase()}</span><span><h3>${r.n}</h3><span class="meta">${K[r.k]}</span></span><span class="tm">${r.t} Min.</span></button>
+${o?`<div class="bd"><ul>${r.z.map(parse).map(z=>`<li><span class="q">${fq(z.q*f,z.u)} ${z.u}</span> ${z.n}<span class="st">${ST[z.s].split(' ')[0]}</span></li>`).join('')}</ul><ol>${r.s.map(x=>`<li>${x}</li>`).join('')}</ol>
+<button class="btn ${inW?'r':'p'}" data-a="${inW?'rm':'add'}" data-id="${r.id}">${inW?'Aus Woche entfernen':'+ In die Woche'}</button></div>`:''}</div>`}
+function vWoche(){const L=S.w.map(id=>R.find(r=>r.id===id)).filter(Boolean);
+return `<div class="bar"><button class="btn p" data-a="rand">Zufallswoche (5)</button>${L.length?'<button class="btn" data-a="clr">Leeren</button>':''}${pers()}</div>`+
+(L.length?`<div class="card">${L.map((r,i)=>`<div class="day"><span class="d">${TAGE[i%7]}</span><span><b>${r.n}</b><br><span class="meta">${K[r.k]} · ${r.t} Min.</span></span><button class="x" data-a="rm" data-id="${r.id}" aria-label="entfernen">×</button></div>`).join('')}</div>
+<div class="bar"><button class="btn p" data-a="go" data-v="einkauf">Zur Einkaufsliste</button></div><h2 style="margin:18px 0 10px;font-size:22px">Rezepte dieser Woche</h2>${L.map(card).join('')}`
+:`<div class="empty">Noch keine Gerichte gewählt.<br>«Zufallswoche» drücken oder unter <b>Rezepte</b> mit «+ In die Woche» auswählen.</div>`)}
+function vRezepte(){const L=R.filter(r=>!S.f||r.k===S.f);
+return `<div class="bar"><button class="chip" data-a="f" data-k="" aria-pressed="${!S.f}">Alle 20</button>${Object.entries(K).map(([k,v])=>`<button class="chip" data-a="f" data-k="${k}" aria-pressed="${S.f===k}">${v}</button>`).join('')}</div>${L.map(card).join('')}`}
+function list(){const m={},f=S.p/2;
+S.w.forEach(id=>{const r=R.find(x=>x.id===id);if(r)r.z.map(parse).forEach(z=>{const key=z.s+'|'+z.n+'|'+z.u;m[key]=(m[key]||0)+z.q*f})});
+return Object.entries(m).map(([k,q])=>{const[s,n,u]=k.split('|');return{k,s,n,u,q}}).sort((a,b)=>a.n.localeCompare(b.n,'de'))}
+function vEinkauf(){const L=list();if(!L.length)return `<div class="empty">Zuerst Gerichte für die Woche wählen.</div><div class="bar" style="margin-top:12px"><button class="btn p" data-a="go" data-v="woche">Zur Woche</button></div>`;
+return `<div class="bar"><button class="btn p" data-a="copy">Liste kopieren</button><button class="btn" data-a="reset">Häkchen löschen</button>${pers()}</div><div class="shop">`+
+['D','M','V'].map(s=>{const I=L.filter(i=>i.s===s);if(!I.length)return'';return `<h2><span class="tag t${s}">${ST[s]}</span><span class="meta">${I.length} Artikel</span></h2>`+
+I.map((i,x)=>{const id='c'+s+x,d=!!S.done[i.k];return `<div class="it${d?' done':''}"><input type="checkbox" id="${id}" data-a="chk" data-k="${i.k}"${d?' checked':''}><label for="${id}"><span>${i.n}</span><span class="q">${fq(i.q,i.u)} ${i.u}</span></label></div>`}).join('')}).join('')+'</div>'}
+function render(){['woche','rezepte','einkauf'].forEach(v=>{$('v-'+v).hidden=S.v!==v;$('t-'+v).setAttribute('aria-selected',S.v===v)});
+$('cw').textContent=S.w.length;$('v-'+S.v).innerHTML=S.v==='woche'?vWoche():S.v==='rezepte'?vRezepte():vEinkauf();save()}
+function setView(v){S.v=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-v]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+if(!a&&b.dataset.v)return setView(b.dataset.v);
+if(a==='go')return setView(b.dataset.v);
+if(a==='tog'){open.has(id)?open.delete(id):open.add(id)}
+else if(a==='add'){if(!S.w.includes(id))S.w.push(id);toast('In die Woche aufgenommen')}
+else if(a==='rm'){S.w=S.w.filter(x=>x!==id)}
+else if(a==='clr'){S.w=[];S.done={}}
+else if(a==='rand'){const p=[...R].sort(()=>Math.random()-.5);const pick=[],ks={};for(const r of p){if(pick.length<5&&(ks[r.k]||0)<2){pick.push(r.id);ks[r.k]=(ks[r.k]||0)+1}}S.w=pick;S.done={}}
+else if(a==='pm'){S.p=Math.max(1,S.p-1)}else if(a==='pp'){S.p=Math.min(8,S.p+1)}
+else if(a==='f'){S.f=b.dataset.k}
+else if(a==='reset'){S.done={}}
+else if(a==='chk'){S.done[b.dataset.k]=b.checked}
+else if(a==='copy'){const L=list();const t=['D','M','V'].map(s=>{const I=L.filter(i=>i.s===s&&!S.done[i.k]);return I.length?ST[s]+':\n'+I.map(i=>'- '+i.n+' '+fq(i.q,i.u)+' '+i.u).join('\n'):''}).filter(Boolean).join('\n\n');
+navigator.clipboard.writeText(t).then(()=>toast('Kopiert – z. B. in WhatsApp einfügen'),()=>toast('Kopieren nicht möglich'));return}
+render()});
+const h=location.hash.slice(1);if(['woche','rezepte','einkauf'].includes(h))S.v=h;
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['woche','rezepte','einkauf'].includes(v)&&v!==S.v){S.v=v;render()}});
+render();
+}
+</script>
+<!--pwa-->
+<link rel="stylesheet" href="../theme/aava.css"><link rel="stylesheet" href="theme.css?v=2026-12-08a">
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
+<!--/pwa-->
+</body>
+</html>

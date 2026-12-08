@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bordbuch Hymer B654</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich, werkstatttauglich, mit Ferienlicht
+   IDEA: das Bordbuch / Serviceheft, das im Handschuhfach liegt
+   PICTURE: Seitenansicht eines weissen Integrierten mit Zierstreifen vor Bergen
+   COLOUR and TYPE: Weiss, Bordeaux-Streifen #8b1e3f, Himmelblau #2f80c8, Sandgrau; Barlow Condensed + Barlow
+   LAYOUT: Titelband mit Fahrzeugbild, Kachelnavigation, dann Kapitel wie im Heft */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1a1d22,#eceae6);--mut:light-dark(#5d636b,#a7acb3);--sand:light-dark(#efebe4,#1d2025);--line:light-dark(#ddd6cb,#30343b);--wine:light-dark(#8b1e3f,#e0708f);--wineB:#8b1e3f;--sky:light-dark(#2f80c8,#7db8ec);--ok:light-dark(#2f7d4f,#6fcf97);--warn:light-dark(#b86a00,#f2b45c);--bad:light-dark(#c0272d,#ff7b7b);--card:light-dark(#fff,#191c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px)}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:21px}
+a{color:var(--sky)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--sand)}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.draft{font-size:13px;color:var(--mut);margin:.2em 0 1em}
+/* Hero */
+.hero{background:linear-gradient(180deg,light-dark(#cfe4f6,#1b2633),light-dark(#f4f8fb,#141a21));padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:end}
+.lead{font-size:18px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.pic{position:relative;aspect-ratio:16/9}
+.pic svg,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px 14px 0 0}
+.pic img{display:block}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:22px}
+.gal figure{flex:0 0 min(78%,420px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal img{width:100%;height:240px;object-fit:cover;display:block}
+.gal figcaption{padding:8px 12px;font-size:14px}
+.kv{width:100%;margin-top:14px}.kv td{padding:6px 12px}.kv td:first-child{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--wineB);color:#fff;border-color:var(--wineB)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.upl input{position:absolute;opacity:0;width:1px;height:1px}
+/* Kacheln */
+nav.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);min-height:104px}
+.tile b{font:700 21px "Barlow Condensed",sans-serif;display:block}
+.tile span{font-size:14px;color:var(--mut)}
+.tile svg{width:28px;height:28px;color:var(--wine);margin-bottom:6px}
+.tile:hover{border-color:var(--wine)}
+/* Technik */
+.tech{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.schema{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.schema svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}.node rect{stroke-width:2}.node text{font:600 15px Barlow,sans-serif;fill:var(--ink)}.node .s{font-weight:400;font-size:12.5px;fill:var(--mut)}
+.src rect{fill:light-dark(#e6f1fb,#1a2a3a);stroke:var(--sky)}.dev rect{fill:var(--sand);stroke:var(--mut)}.bat rect{fill:light-dark(#f7e8ed,#33202a);stroke:var(--wine)}
+.node.on rect{stroke-width:4}
+.ln{stroke:var(--mut);stroke-width:2.2;fill:none}.ln.d{stroke-dasharray:6 5}
+.info{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--wine);border-radius:12px;padding:16px}
+.warnbox{background:light-dark(#fff4e0,#2c2414);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:14px}
+/* Anleitungen */
+.guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px;list-style-position:inside}
+details>div{padding:0 16px 14px}
+details ol{padding-left:1.2em;margin:.3em 0}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:999px;background:var(--sand);color:var(--mut);margin-left:6px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{border:1px dashed var(--line);border-radius:8px;padding:4px 10px;font-size:14px;color:var(--mut)}
+/* Wartung */
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.st i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.st.ok{color:var(--ok)}.st.ok i{background:var(--ok)}.st.warn{color:var(--warn)}.st.warn i{background:var(--warn)}.st.bad{color:var(--bad)}.st.bad i{background:var(--bad)}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.sum b{font:700 30px "Barlow Condensed",sans-serif;display:block}
+/* Historie */
+.hist{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--wine)}
+.tl li{position:relative;padding:0 0 18px 20px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--wine)}
+.tl time{font-weight:600;white-space:nowrap}.tl small{color:var(--mut)}
+form.add{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+input,select,textarea{font:16px Barlow,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+/* Dokumente/Links */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.list li{padding:12px 14px;border-bottom:1px solid var(--line)}.list li:last-child{border:0}
+.list small{display:block;color:var(--mut)}
+.miss{color:var(--mut)}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.hgrid,.tech,.hist{grid-template-columns:minmax(0,1fr)}nav.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cols,.guides{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.tile{min-height:0}}
+@media(prefers-reduced-motion:no-preference){.van{animation:roll 1.2s ease-out both}@keyframes roll{from{transform:translateX(-40px);opacity:0}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!--pwa-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7f715c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bordbuch">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="../theme/aava.css">
+<!--/pwa-->
+</head>
+<body><!--pwa--><div class="aa-bar"><a href="../">‹ Alle Apps</a><b>Bordbuch</b></div><!--/pwa-->
+
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <h1>Bordbuch Hymer B654</h1>
+   <p class="lead">Handbuch, Wartungsplan und Historie an einem Ort – am Handy im Camper genauso wie zu Hause.</p>
+   <ul class="facts"><li>Fiat Ducato 18 2.5 TD</li><li>85 kW</li><li>seit 04/1997</li><li>174'158 km (07/2026)</li><li>3500 kg</li><li>Truma Combi 6</li><li>3 Batterien</li></ul>
+   <div style="display:flex;flex-wrap:wrap;gap:10px;padding-bottom:24px">
+    <a class="btn pri" href="#wartung">Was ist fällig?</a>
+    <a class="btn" href="#historie">Historie</a>
+   </div>
+  </div>
+  <div class="pic has"><img src="img/camper-seite.jpg" alt="Hymer B654 von der Seite"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <nav class="tiles" aria-label="Kapitel">
+   <a class="tile" href="#technik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>So funktioniert er</b><span>Strom, Wasser, Gas als Schema</span></a>
+   <a class="tile" href="#anleitungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h6"/></svg><b>Anleitungen</b><span>Schritt für Schritt, mit Videos</span></a>
+   <a class="tile" href="#wartung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Wartung &amp; Termine</b><span>Intervalle mit Ampel</span></a>
+   <a class="tile" href="#historie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><b>Historie</b><span>Was wann gemacht wurde</span></a>
+   <a class="tile" href="#dokumente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg><b>Dokumente</b><span>Ausweis, Belege, Handbücher</span></a>
+   <a class="tile" href="#links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><b>Videos &amp; Links</b><span>Hersteller, Foren, YouTube</span></a>
+   <a class="tile" href="#offen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/></svg><b>Offene Punkte</b><span>Messungen und Abklärungen</span></a>
+   <a class="tile" href="#notfall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><b>Notfall &amp; Winter</b><span>Rotes Licht, Frost, Gas</span></a>
+  </nav>
+  <div class="gal" aria-label="Fotos Camper">
+   <figure><a href="img/camper-aussen.jpg"><img src="img/camper-aussen.jpg" alt="Camper aussen" loading="lazy"></a><figcaption>Aussen, Seite mit Aufbautür</figcaption></figure>
+   <figure><a href="img/camper-front.jpg"><img src="img/camper-front.jpg" alt="Front" loading="lazy"></a><figcaption>Front</figcaption></figure>
+   <figure><a href="img/innen-bett.jpg"><img src="img/innen-bett.jpg" alt="Heckbett" loading="lazy"></a><figcaption>Heckbett mit Kleiderschrank</figcaption></figure>
+   <figure><a href="img/innen-bad.jpg"><img src="img/innen-bad.jpg" alt="Duschbad mit WC" loading="lazy"></a><figcaption>Duschbad mit Kassetten-WC</figcaption></figure>
+   <figure><a href="img/innen-waschtisch.jpg"><img src="img/innen-waschtisch.jpg" alt="Waschtisch" loading="lazy"></a><figcaption>Waschtisch</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="technik">
+ <div class="wrap">
+  <h2>So funktioniert die Bordelektrik</h2>
+  <p>Tippe auf ein Teil im Schema. Darunter die Pläne und Fotos; antippen öffnet sie gross.</p>
+  <div class="tech">
+   <div class="schema"><svg id="sch" viewBox="0 0 870 530" role="img" aria-label="Schema der Bordelektrik"></svg></div>
+   <div>
+    <div class="info" id="info"></div>
+    <table class="kv"><tbody>
+     <tr><td>Basis</td><td>Fiat Ducato 18 2.5 TD, 2499 cm³, 85 kW</td></tr>
+     <tr><td>1. Inverkehrsetzung</td><td class="n">01.04.1997</td></tr>
+     <tr><td>Gewicht leer / total</td><td>3235 kg laut Ausweis / 3500 kg (Nutzlast 265 kg)</td></tr>
+     <tr><td>Gewogen 22.07.2026</td><td>3310 kg (vorne 1350, hinten 1960)</td></tr>
+     <tr><td>Motor · Typenschein</td><td>Fiat 8140.47 · 1FA6 09X</td></tr>
+     <tr><td>Reifen</td><td>215/75 R16 C · vorne 03/2024, hinten 07/2026</td></tr>
+     <tr><td>Heckträger</td><td>TÜV-Gutachten 18 10 02 7104: max. 100 kg (bis 3400 kg)</td></tr>
+     <tr><td>Achslast vorne / hinten</td><td>1850 kg / 2120 kg</td></tr>
+     <tr><td>Dachlast · Plätze</td><td>50 kg · 4</td></tr>
+     <tr><td>Letzte MFK</td><td class="n">22.07.2026 (ZH), 174'158 km</td></tr>
+     <tr><td>Gasprüfung gültig bis</td><td class="n">31.07.2029</td></tr>
+    </tbody></table>
+    <div class="warnbox"><b>Achtung Nummerierung:</b> Am Hymer-Panel ist Batterie 1 = Starter, 2 = Banner. Am MT-1 ist Batterie 1 = Banner, 2 = Varta. Die Varta siehst du am Hymer-Panel nicht.</div>
+   </div>
+  </div>
+  <div class="gal" aria-label="Pläne und Fotos">
+   <figure><a href="img/camper.jpg"><img src="img/camper.jpg" alt="Übersicht Batterien und Sensoren" loading="lazy"></a><figcaption>Übersicht Batterien und Sensoren</figcaption></figure>
+   <figure><a href="img/gesamtsystem.jpg"><img src="img/gesamtsystem.jpg" alt="Plan Gesamtsystem" loading="lazy"></a><figcaption>Plan Smart-Anlage (Home Assistant)</figcaption></figure>
+   <figure><a href="img/schema-neu.jpg"><img src="img/schema-neu.jpg" alt="Neues Schema" loading="lazy"></a><figcaption>Geplante Änderungen mit Victron</figcaption></figure>
+   <figure><a href="img/motorraum-front.jpg"><img src="img/motorraum-front.jpg" alt="Motorraum" loading="lazy"></a><figcaption>Motorraum von vorne</figcaption></figure>
+   <figure><a href="img/motorraum-seite.jpg"><img src="img/motorraum-seite.jpg" alt="Motorraum seitlich" loading="lazy"></a><figcaption>Motorraum, Ausgleichsbehälter</figcaption></figure>
+   <figure><a href="img/luftfilter.jpg"><img src="img/luftfilter.jpg" alt="Luftfilter und Dieselfilter" loading="lazy"></a><figcaption>Luftfilter und Dieselfilter</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="anleitungen">
+ <div class="wrap">
+  <h2>Anleitungen</h2>
+  <p class="draft">Vier Beispiele aus deinen Chats. Jede Anleitung bekommt später Fotos und ein passendes Video.</p>
+  <div class="guides" id="guides"></div>
+  <h3 style="margin-top:22px">Folgen aus deinen Unterlagen</h3>
+  <div class="chips" id="more"></div>
+ </div>
+</section>
+
+<section class="band alt" id="wartung">
+ <div class="wrap">
+  <h2>Wartung &amp; Termine</h2>
+  <p>Nächster Termin = letzte Erledigung + Intervall. Rot = überfällig, Orange = in den nächsten 60 Tagen.</p>
+  <div class="sum" id="sum"></div>
+  <table class="stack"><thead><tr><th>Arbeit</th><th>Intervall</th><th>Zuletzt</th><th>Nächster Termin</th><th>Status</th><th>Outlook</th></tr></thead><tbody id="wt"></tbody></table>
+  <p class="draft">Daten aus Belegen 1997–2026. Truma, Dichtigkeit, Wasser: noch ohne Beleg. Intervalle sind Richtwerte, mit Garage abgleichen.</p>
+ </div>
+</section>
+
+<section class="band" id="historie">
+ <div class="wrap">
+  <h2>Historie</h2>
+  <div class="hist">
+   <ol class="tl" id="tl"></ol>
+   <div class="add" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px">
+    <h3>Neue Arbeit eintragen</h3>
+    <p style="margin:0">Foto vom Beleg oder kurze Notiz an Claude schicken. Der Eintrag erscheint danach hier auf allen Geräten.</p>
+    <p class="draft" style="margin:.6em 0 0">Belege und Ausweis liegen nur privat im OneDrive, nicht auf dieser Website.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="dokumente">
+ <div class="wrap cols">
+  <div>
+   <h2>Dokumente</h2>
+   <ul class="list">
+    <li><a href="https://onedrive.live.com/personal/8f729b721615e721/_layouts/15/doc.aspx?resid=568ea6f4-68b7-47f7-880a-432f71f147a5&amp;cid=8f729b721615e721">Gesamtdokumentation (Entwurf 1.1)</a><small>Word, OneDrive</small></li>
+    <li><a href="https://onedrive.live.com/?id=a916ffca-6b94-4b9a-8674-6323039f9eba&amp;cid=8f729b721615e721">Zusammenfassung Camper-Chats</a><small>Stand 14.11.2026, OneDrive</small></li>
+    <li><a href="https://onedrive.live.com?cid=8F729B721615E721&amp;id=8F729B721615E721!s6e7307585e4548988aa63222a936cc6b">Unterlagen: Belege, Fahrzeugausweis, Fotos</a><small>privat im OneDrive, mit Belegverzeichnis</small></li>
+    <li><a href="https://onedrive.live.com/?id=fffc9d44-68f0-406b-a467-ba615e82783a&amp;cid=8f729b721615e721">Fahrzeugunterlagen und Rechnungen (Fotos)</a><small>Ausweis, MFK 2026, Gasprüfungen 2014/2022/2026, Serviceheft, Abgasdokument, TÜV Heckträger</small></li>
+    <li><a href="https://onedrive.live.com/?id=6db6c491-5bc3-47ee-84e9-14ea07210b66&amp;cid=8f729b721615e721">Anleitungen und Pläne (Fotos)</a><small>Truma, Dometic, Ective, EPEVER, MeTer, Thetford, Pioneer, Hymer-Schaltplan</small></li>
+    <li><a href="https://onedrive.live.com?cid=8F729B721615E721&amp;id=8F729B721615E721!s79e6cd13f9ad4adfb33741bd1c9cf973">Belegverzeichnis</a><small>Stand 08.12.2026</small></li>
+   </ul>
+  </div>
+  <div id="links">
+   <h2>Videos &amp; Links</h2>
+   <ul class="list" id="vl"></ul>
+  </div>
+  <div id="offen">
+   <h2>Offene Punkte</h2>
+   <ul class="list" id="op"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="notfall">
+ <div class="wrap">
+  <h2>Notfall &amp; Winter</h2>
+  <div class="guides" id="nf"></div>
+ </div>
+</section>
+
+<footer class="band alt"><div class="wrap">Stand 08.12.2026 · Bordbuch Hymer B654 · Inhalte aus Camper-Chats und allen Belegen im OneDrive (Serviceheft 1997–2018, MFK, Gas, Abgas)</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Schema
+const N={
+ ls:[20,30,'Landstrom 230 V','Steckdose CEE','src','Speist den Elektroblock (Laden Banner) und den Ective am Eingang AC IN.'],
+ sol:[460,30,'Solarmodule','Dach','src','Laden über den EPEVER-Regler. Leerlaufspannung bei Sonne noch nicht gemessen (Grenze 30 V).'],
+ ebl:[20,170,'Schaudt EBL 104-2','Elektroblock','dev','Verteilt 12 V und lädt mit ca. 7 A (Spitze 10 A). Ob er die Starterbatterie mitlädt, ist offen.'],
+ epv:[460,170,'EPEVER + MT-1','Solarregler PWM','dev','Zwei Batterieausgänge, Priorität Banner. Überschuss geht an die Varta. Einstellung: Typ 1, Priorität 3.'],
+ ect:[680,170,'Ective CSI52','Wechselrichter 500 W','dev','Schalter schaltet nur AC OUT. Laden über AC IN läuft auch bei «Off». Nicht gebraucht: auf Off stellen.'],
+ sta:[20,320,'Starterbatterie','Motorraum','bat','Lädt nur über Fahrt/Landstrom. Winter: voll laden, Minuspol abklemmen, alle paar Wochen messen.'],
+ ban:[240,320,'Banner P110','Aufbaubatterie','bat','Hauptbatterie. Lädt über Landstrom und Solar. Ruhe 12,6–12,7 V, Laden 13,0–14,3 V.'],
+ var:[460,320,'Varta AGM','Wechselrichter-Batt.','bat','Lädt nur über Solar oder Ective. Kapazität ungeklärt. Nie unter 11,5 V entladen.'],
+ ac:[680,320,'Steckdosen 230 V','AC OUT','src','Werden vom Ective aus der Varta versorgt.'],
+ v12:[240,450,'12-V-Verbraucher','Licht, Pumpe, Truma','dev','Hängen am Elektroblock. Fussbodenheizung (12 V) nur mit Landstrom betreiben.']};
+const W=170,H=64,c=k=>[N[k][0]+W/2,N[k][1]+H/2];
+const L=[['M105 94V170'],['M190 62H230V130H765V170'],['M545 94V170'],['M105 234L325 320'],['M105 234V320','d'],['M545 234L325 320'],['M545 234V320'],['M765 234L545 320'],['M765 234V320'],['M325 384V450']];
+const sch=$('#sch');
+sch.innerHTML='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>'+
+ L.map(([d,t])=>`<path class="ln ${t||''}" d="${d}"/>`).join('')+
+ '<text x="120" y="290" class="s" style="font:12.5px Barlow;fill:var(--mut)">unklar</text>'+
+ Object.entries(N).map(([k,[x,y,t,s,cl]])=>`<g class="node ${cl}" data-k="${k}" tabindex="0" role="button"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10"/><text x="${x+12}" y="${y+27}">${esc(t)}</text><text class="s" x="${x+12}" y="${y+48}">${esc(s)}</text></g>`).join('');
+const show=k=>{document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.k===k));const n=N[k];$('#info').innerHTML=`<h3>${esc(n[2])}</h3><p style="margin:0">${esc(n[5])}</p>`};
+sch.addEventListener('click',e=>{const g=e.target.closest('.node');if(g)show(g.dataset.k)});
+sch.addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.k)}});
+show('ban');
+
+// Anleitungen
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const G=[
+ ['Varta mit dem Ective laden','Elektrik',['Solarkabel am Regler abklemmen, Ective-Schalter auf Off, Kaltgerätekabel in AC IN.','Hauptladung 14,4–14,6 V ist normal. Über 14,8 V oder heiss: sofort abstecken.','Bei 13,6–13,8 V Erhaltung: noch ca. 1 h, spätestens nach 6–8 h abstecken.','Ruhespannung nach 2, 12 und 24 h am MT-1 ablesen.','Solar wieder anschliessen.'],'Wechselrichter Ladegerät AGM Batterie laden Wohnmobil'],
+ ['Batteriezustand ablesen','Elektrik',['Mindestens 2 h ohne Laden und ohne Last warten.','≥ 12,7 V voll · 12,5 V ca. zwei Drittel.','Unter 12,3 V nachladen.','AGM nie unter 11,5 V entladen.'],'Ruhespannung Batterie messen Wohnmobil'],
+ ['Truma Combi 6 entleeren','Wasser/Heizung',['Pumpe aus, Hähne in Mittelstellung öffnen.','FrostControl-Ventil öffnen (Hebel umlegen).','Boiler vollständig auslaufen lassen.','Abwassertank leeren, Schieber offen lassen.'],'Truma Combi 6 entleeren FrostControl'],
+ ['Solarregler EPEVER verstehen','Elektrik',['MT-1 zeigt Batterie 1 (Banner) und 2 (Varta).','Systemcheck: rechte Pfeiltaste + SET gleichzeitig.','Anzeige liest nur alle 20 s neu.','Einstellungen vorerst nicht ändern.'],'EPEVER MT-1 Fernanzeige Einstellungen']];
+const det=([t,b,s,q])=>`<details><summary>${esc(t)}<span class="tag">${esc(b)}</span></summary><div><ol>${s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><a href="${yt(q)}">Videos dazu auf YouTube</a></div></details>`;
+$('#guides').innerHTML=G.map(det).join('');
+$('#more').innerHTML=['Kederleisten','Lampe aussen wechseln','Lampe reparieren','Sitzbezüge demontieren','Bodenaufbau','Wasserabfluss','Reifendruck','Tankgrössen','Scheibenwischer','Isoliertrennvorhang','Rückfahrsignal abgreifen','Fussbodenheizung','Truma fernschalten','Dunstabzug Lüftung'].map(x=>`<span>${esc(x)}</span>`).join('');
+
+// Wartung
+const today=new Date();
+const M=[
+ ['Starterbatterie nachmessen (Winter)',1,'2026-11-12','Fahrzeug'],
+ ['Fahrzeugprüfung MFK (gemäss Aufgebot)',24,'2026-07-22','Fahrzeug'],
+ ['Rost und Unterboden kontrollieren',12,'2026-06-17','Fahrzeug'],
+ ['Wischerblätter ersetzen',24,'2026-06-17','Fahrzeug'],
+ ['Service Motor, Ölwechsel (letzter Beleg, Bestätigung folgt)',12,'2018-06-07','Fahrzeug'],
+ ['Dieselfilter',48,'2024-05-15','Fahrzeug'],
+ ['Nebelschlussleuchte (letzter MFK-Mangel)',0,'2027-03-01','Fahrzeug'],
+ ['Zahnriemen (letzter Beleg 2015, 118\'202 km)',60,'2015-07-31','Fahrzeug'],
+ ['Bremsflüssigkeit wechseln',24,'2018-06-07','Fahrzeug'],
+ ['Abgaswartung',24,'2026-07-07','Fahrzeug'],
+ ['Gasprüfung Flüssiggasanlage (gültig bis 31.07.2029)',36,'2026-07-22','Gas'],
+ ['Gasschlauch ersetzen (Prod. 2022, Ablauf 2032)',120,'2022-07-01','Gas'],
+ ['Dichtigkeitsprüfung Aufbau',12,'2025-06-01','Aufbau'],
+ ['Truma Combi Wartung',24,'2025-03-01','Heizung'],
+ ['Vorderreifen ersetzen (neu 03/2024)',72,'2024-03-27','Fahrzeug'],
+ ['Hinterreifen ersetzen (neu 07/2026)',72,'2026-07-22','Fahrzeug'],
+ ['Wasser entleeren, winterfest',12,'2025-11-15','Wasser']];
+const add=(d,m)=>{const x=new Date(d);x.setMonth(x.getMonth()+m);return x};
+const fmt=d=>d.toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'});
+const iv=m=>m===0?'sofort':m<12?m+' Monat':m%12?m+' Monate':(m/12)+(m===12?' Jahr':' Jahre');
+let cnt={bad:0,warn:0,ok:0};
+const rows=M.map(([t,m,l])=>{const n=add(l,m),d=Math.round((n-today)/864e5),s=d<0?'bad':d<=60?'warn':'ok';cnt[s]++;
+ const lab=s==='bad'?`überfällig ${-d} T.`:s==='warn'?`in ${d} Tagen`:'ok';
+ const p=n.toISOString().slice(0,10),u='https://outlook.live.com/calendar/0/deeplink/compose?subject='+encodeURIComponent('Pendenz: Camper – '+t)+'&startdt='+p+'&enddt='+p+'&allday=true';
+ return [d,`<tr><td>${esc(t)}</td><td class="n">${iv(m)}</td><td class="n">${fmt(new Date(l))}</td><td class="n">${fmt(n)}</td><td><span class="st ${s}"><i></i>${lab}</span></td><td><a href="${u}">eintragen</a></td></tr>`]});
+$('#wt').innerHTML=rows.sort((a,b)=>a[0]-b[0]).map(r=>r[1]).join('');
+$('#sum').innerHTML=`<div><b style="color:var(--bad)">${cnt.bad}</b>überfällig</div><div><b style="color:var(--warn)">${cnt.warn}</b>bald fällig</div><div><b style="color:var(--ok)">${cnt.ok}</b>in Ordnung</div>`;
+
+// Historie (gemeinsame Datei)
+const drawH=L=>{$('#tl').innerHTML=L.sort((a,b)=>String(b.datum).localeCompare(a.datum)).map(e=>`<li><time>${esc(fmt(new Date(e.datum)))}</time> <span class="tag">${esc(e.bereich)}</span><br>${esc(e.text)}${e.kosten?` <small>· CHF ${esc(e.kosten)}</small>`:''}</li>`).join('')};
+fetch('data/historie.json',{cache:'no-store'}).then(r=>r.json()).then(drawH).catch(()=>{$('#tl').innerHTML='<li>Historie konnte nicht geladen werden.</li>'});
+
+// Links
+const V=[
+ ['Truma – Handbücher und Service','https://www.truma.com','Hersteller Heizung'],
+ ['Schaudt – Elektroblöcke','https://www.schaudt-gmbh.de','Hersteller EBL'],
+ ['EPEVER – Solarregler','https://www.epever.com','Hersteller Regler'],
+ ['Hymer – Hersteller','https://www.hymer.com','Ersatzteile, Händler'],
+ ['Rundgang Hymer B654','https://www.youtube.com/results?search_query=Hymer+B+654','YouTube-Suche'],
+ ['Wohnmobil winterfest machen','https://www.youtube.com/results?search_query=Wohnmobil+winterfest+machen','YouTube-Suche']];
+$('#vl').innerHTML=V.map(([t,u,s])=>`<li><a href="${u}">${esc(t)}</a><small>${esc(s)}</small></li>`).join('');
+$('#op').innerHTML=['MFK-Mängel: Bestätigung Ramadan holen (Di 15.12.); Nebelschlussleuchte bis März','Möbel: Umfang besprechen','Zahnriemen: seit 2015 nicht mehr gewechselt (56\'000 km, 11 Jahre) – vor Verkauf ersetzen','Abwasserleck Zwischenboden; Duschwanne fast fertig','Solar-Leerlaufspannung an sonnigem Mittag messen','Varta: Ah ablesen, Lasttest mit 150–250 W','Typenschild Ective fotografieren','Lädt der EBL die Starterbatterie mit?','Hauptsicherung Varta–Wechselrichter prüfen','Truma-Pinbelegung am Uhr-Anschluss messen','Fussbodenheizung: nur 12 V oder auch 230 V?'].map(x=>`<li>${esc(x)}</li>`).join('');
+
+// Notfall
+const NF=[
+ ['Rotes Licht am MT-1','Elektrik',['Nichts einschalten, nichts drücken – Foto vom MT-1.','30 Sekunden warten: geht es von selbst aus?','Rechte Pfeiltaste + SET: Systemcheck, Foto.','Temperatur ablesen, Hymer-Nadel fotografieren, Banner messen.'],'EPEVER Fehler Überspannung Solarregler'],
+ ['Frost angesagt','Winter',['Beste Lösung: mit Landstrom auf ca. 5 °C heizen (Frostwächter).','Gasheizung nicht tagelang unbeaufsichtigt laufen lassen.','Ohne Heizung: Boiler entleeren, Pumpe aus, Hähne Mittelstellung.','Volle Batterien vertragen −2 °C problemlos.'],'Wohnmobil Frostschutz Winter Standzeit'],
+ ['Gasgeruch','Gas',['Gasflasche sofort zudrehen.','Keine Schalter betätigen, kein offenes Feuer.','Türen und Fenster öffnen, Fahrzeug verlassen.','Anlage vor Wiederinbetriebnahme prüfen lassen.'],'Wohnmobil Gasanlage Sicherheit']];
+$('#nf').innerHTML=NF.map(det).join('');
+}
+</script>
+<!--pwa-->
+<link rel="stylesheet" href="../theme/aava.css"><link rel="stylesheet" href="theme.css?v=2026-12-08a">
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
+<!--/pwa-->
+</body>
+</html>
