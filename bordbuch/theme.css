@@ -1,0 +1,11 @@
+:root{--bg:var(--aa-bg);--ink:var(--aa-text);--mut:var(--aa-muted);--sand:var(--aa-sand-l);--line:var(--aa-line);--wine:var(--aa-accent);--wineB:var(--aa-accent);--sky:var(--aa-accent-d);--ok:var(--aa-ok);--warn:var(--aa-warn);--bad:var(--aa-red);--card:var(--aa-card)}
+body{font-family:var(--aa-font)}
+.hero{background:linear-gradient(180deg,var(--aa-sand-l),var(--aa-bg))}
+.btn,input,select,textarea,.tile,.info,.warnbox,details,table,.list,.sum div,.schema,.gal figure,form.add,.facts li{border-radius:0!important}
+.pic img{border-radius:0!important}
+.btn{font:600 15px var(--aa-font);letter-spacing:.03em}
+.tile b,.sum b{font-family:var(--aa-head-font)!important;font-weight:400!important}
+.node text{font-family:var(--aa-font)}
+.src rect{fill:#f1eee8}.bat rect{fill:#efe7dd}
+.warnbox{background:#f6efe0}
+.tag{border-radius:0}

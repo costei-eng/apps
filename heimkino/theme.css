@@ -1,0 +1,10 @@
+:root{--bg:var(--aa-bg);--ink:var(--aa-text);--mut:var(--aa-muted);--line:var(--aa-line);--soft:var(--aa-sand-l);--red:var(--aa-accent);--hall:#3f4245;--hall2:#4a4d50;--ok:var(--aa-ok)}
+body{font-family:var(--aa-font)}
+.hall h1,.hall h2,.hall h3{color:#fff}
+.st b{font-family:var(--aa-head-font)!important;font-weight:400}
+.link{color:#e6dccb}
+.link i{background:linear-gradient(90deg,#d8cbb4,#d8cbb4 60%,transparent 60%) 0 0/12px 2px repeat-x}
+.key strong{color:#d8cbb4}
+nav.scroll a,.card,.card .btn,.ghost,.key,.wp,pre,.tag,.bar{border-radius:0!important}
+.card .btn{font-family:var(--aa-font)}
+@media(min-width:900px){nav.scroll{top:53px;background:var(--aa-bg)}}
