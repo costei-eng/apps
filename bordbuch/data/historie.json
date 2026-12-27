@@ -54,9 +54,21 @@
   "kosten": ""
  },
  {
+  "datum": "2026-06-22",
+  "bereich": "Fahrzeug",
+  "text": "Restarbeiten: Veloträger-Befestigung, Stossstangenecken links und rechts mit Gewindeeinsätzen neu befestigt, 3 Gummidichtungen ersetzt, Kabel unter Beifahrersitz befestigt",
+  "kosten": ""
+ },
+ {
   "datum": "2026-06-17",
   "bereich": "Fahrzeug",
   "text": "Rostreparatur (1.–15.6.): Unterboden entrostet und behandelt, Kotflügel vorne links und rechts mit Blech geschweisst, Stossstange hinten und 2 Alu-Leisten ausgebeult, Velo-Träger-Gestänge neu gebohrt (M6), Gummidichtung Motorhaube ersetzt, 3 Wischerblätter neu, Scheinwerfer eingestellt",
+  "kosten": ""
+ },
+ {
+  "datum": "2026-05-23",
+  "bereich": "Elektrik",
+  "text": "Anlasser geprüft, oxidierte Kabelverbindung (M6) gereinigt, Batterie getestet und geladen; Veloträger verstärkt",
   "kosten": ""
  },
  {
@@ -66,7 +78,7 @@
   "kosten": ""
  },
  {
-  "datum": "2025-11-05",
+  "datum": "2025-11-20",
   "bereich": "Fahrzeug",
   "text": "Kauf durch den heutigen Halter",
   "kosten": ""
@@ -213,6 +225,12 @@
   "datum": "2026-12-08",
   "bereich": "Fahrzeug",
   "text": "Nacharbeiten zur MFK: Ölverlust Turbolader-Rücklauf behoben, Innenspiegel in Ordnung gebracht",
+  "kosten": ""
+ },
+ {
+  "datum": "2025-12-16",
+  "bereich": "Innenraum",
+  "text": "2 Kaltschaummatratzen nach Mass (140×190 und 138×195 cm) und Schaumstoffzuschnitte für Polster",
   "kosten": ""
  },
  {

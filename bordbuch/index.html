@@ -88,6 +88,8 @@ td.n{white-space:nowrap}
 form.add{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
 label{font-size:14px;font-weight:600;display:grid;gap:4px}
 input,select,textarea{font:16px Barlow,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.docs{align-items:start}.dl{border:0;border-top:1px solid var(--line);border-radius:0}.gh{margin:22px 0 0}.gal.sm{margin-top:10px}.gal.sm figure{flex-basis:min(62%,250px)}.gal.sm img{height:190px}
+.more{margin:10px 0 0}
 /* Dokumente/Links */
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .list{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
@@ -185,6 +187,7 @@ footer{font-size:14px;color:var(--mut)}
  </div>
 </section>
 
+
 <section class="band" id="anleitungen">
  <div class="wrap">
   <h2>Anleitungen</h2>
@@ -220,21 +223,21 @@ footer{font-size:14px;color:var(--mut)}
 </section>
 
 <section class="band alt" id="dokumente">
- <div class="wrap cols">
+<div class="wrap cols" style="margin-top:28px">
   <div>
-   <h2>Dokumente</h2>
+<h2>Dokumente</h2>
    <ul class="list">
     <li><a href="https://onedrive.live.com/personal/8f729b721615e721/_layouts/15/doc.aspx?resid=568ea6f4-68b7-47f7-880a-432f71f147a5&amp;cid=8f729b721615e721">Gesamtdokumentation (Entwurf 1.1)</a><small>Word, OneDrive</small></li>
     <li><a href="https://onedrive.live.com/?id=a916ffca-6b94-4b9a-8674-6323039f9eba&amp;cid=8f729b721615e721">Zusammenfassung Camper-Chats</a><small>Stand 14.11.2026, OneDrive</small></li>
-    <li><a href="https://onedrive.live.com/?id=6db6c491-5bc3-47ee-84e9-14ea07210b66&amp;cid=8f729b721615e721">Anleitungen und Pläne (Fotos)</a><small>Truma, Dometic, Ective, EPEVER, MeTer, Thetford, Pioneer, Hymer-Schaltplan</small></li>
+   <li><a href="https://onedrive.live.com/?id=6db6c491-5bc3-47ee-84e9-14ea07210b66&amp;cid=8f729b721615e721">Anleitungen und Pläne (Fotos)</a><small>Truma, Dometic, Ective, EPEVER, MeTer, Thetford, Pioneer, Hymer-Schaltplan</small></li>
    </ul>
   </div>
   <div id="links">
-   <h2>Videos &amp; Links</h2>
+<h2>Videos &amp; Links</h2>
    <ul class="list" id="vl"></ul>
   </div>
   <div id="offen">
-   <h2>Offene Punkte</h2>
+<h2>Offene Punkte</h2>
    <ul class="list" id="op"></ul>
   </div>
  </div>
@@ -247,7 +250,7 @@ footer{font-size:14px;color:var(--mut)}
  </div>
 </section>
 
-<footer class="band alt"><div class="wrap">Stand 27.12.2026 · Bordbuch Hymer B654 · Inhalte aus Serviceheft und Wartungsunterlagen</div></footer>
+<footer class="band alt"><div class="wrap">Stand 27.12.2026 · Bordbuch Hymer B654 ·Inhalte aus Serviceheft und Wartungsunterlagen</div></footer>
 
 <script>
 {
@@ -263,9 +266,10 @@ const N={
  ect:[680,170,'Ective CSI52','Wechselrichter 500 W','dev','Schalter schaltet nur AC OUT. Laden über AC IN läuft auch bei «Off». Nicht gebraucht: auf Off stellen.'],
  sta:[20,320,'Starterbatterie','Motorraum','bat','Lädt nur über Fahrt/Landstrom. Winter: voll laden, Minuspol abklemmen, alle paar Wochen messen.'],
  ban:[240,320,'Banner P110','Aufbaubatterie','bat','Hauptbatterie. Lädt über Landstrom und Solar. Ruhe 12,6–12,7 V, Laden 13,0–14,3 V.'],
- var:[460,320,'Varta AGM','Wechselrichter-Batt.','bat','Lädt nur über Solar oder Ective. Kapazität ungeklärt. Nie unter 11,5 V entladen.'],
+ var:[460,320,'Varta AGM','Wechselrichter-Batt.','bat','Lädt nur über Solar oder Ective. LA95, 95 Ah (C20). Nie unter 11,5 V entladen.'],
  ac:[680,320,'Steckdosen 230 V','AC OUT','src','Werden vom Ective aus der Varta versorgt.'],
  v12:[240,450,'12-V-Verbraucher','Licht, Pumpe, Truma','dev','Hängen am Elektroblock. Fussbodenheizung (12 V) nur mit Landstrom betreiben.']};
+const PDF={};
 const W=170,H=64,c=k=>[N[k][0]+W/2,N[k][1]+H/2];
 const L=[['M105 94V170'],['M190 62H230V130H765V170'],['M545 94V170'],['M105 234L325 320'],['M105 234V320','d'],['M545 234L325 320'],['M545 234V320'],['M765 234L545 320'],['M765 234V320'],['M325 384V450']];
 const sch=$('#sch');
@@ -273,7 +277,7 @@ sch.innerHTML='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" marke
  L.map(([d,t])=>`<path class="ln ${t||''}" d="${d}"/>`).join('')+
  '<text x="120" y="290" class="s" style="font:12.5px Barlow;fill:var(--mut)">unklar</text>'+
  Object.entries(N).map(([k,[x,y,t,s,cl]])=>`<g class="node ${cl}" data-k="${k}" tabindex="0" role="button"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10"/><text x="${x+12}" y="${y+27}">${esc(t)}</text><text class="s" x="${x+12}" y="${y+48}">${esc(s)}</text></g>`).join('');
-const show=k=>{document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.k===k));const n=N[k];$('#info').innerHTML=`<h3>${esc(n[2])}</h3><p style="margin:0">${esc(n[5])}</p>`};
+const show=k=>{document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.k===k));const n=N[k];$('#info').innerHTML=`<h3>${esc(n[2])}</h3><p style="margin:0">${esc(n[5])}</p>${(PDF[k]||[]).map(([t,l])=>`<p class="more"><a href="${esc(l)}">${esc(t)} (PDF)</a></p>`).join('')}`};
 sch.addEventListener('click',e=>{const g=e.target.closest('.node');if(g)show(g.dataset.k)});
 sch.addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.k)}});
 show('ban');
@@ -298,6 +302,7 @@ const M=[
  ['Wischerblätter ersetzen',24,'2026-06-17','Fahrzeug'],
  ['Service Motor, Ölwechsel (gemacht, Datum und km folgen)',12,'','Fahrzeug'],
  ['Dieselfilter',48,'2024-05-15','Fahrzeug'],
+ 
  ['Zahnriemen und Wasserpumpe (ersetzt, Datum und km folgen)',60,'','Fahrzeug'],
  ['Bremsflüssigkeit wechseln',24,'2018-06-07','Fahrzeug'],
  ['Abgaswartung',24,'2026-07-07','Fahrzeug'],
@@ -321,7 +326,8 @@ $('#wt').innerHTML=rows.sort((a,b)=>a[0]-b[0]).map(r=>r[1]).join('');
 $('#sum').innerHTML=`<div><b style="color:var(--bad)">${cnt.bad}</b>überfällig</div><div><b style="color:var(--warn)">${cnt.warn}</b>bald fällig</div><div><b style="color:var(--ok)">${cnt.ok}</b>in Ordnung</div>`;
 
 // Historie (gemeinsame Datei)
-const drawH=L=>{$('#tl').innerHTML=L.sort((a,b)=>String(b.datum).localeCompare(a.datum)).map(e=>`<li><time>${esc(fmt(new Date(e.datum)))}</time> <span class="tag">${esc(e.bereich)}</span><br>${esc(e.text)}${e.kosten?` <small>· CHF ${esc(e.kosten)}</small>`:''}</li>`).join('')};
+const zus=e=>'';
+const drawH=L=>{$('#tl').innerHTML=L.sort((a,b)=>String(b.datum).localeCompare(a.datum)).map(e=>`<li><time>${esc(fmt(new Date(e.datum)))}</time> <span class="tag">${esc(e.bereich)}</span><br>${esc(e.text)}${zus(e)}</li>`).join('')};
 fetch('data/historie.json',{cache:'no-store'}).then(r=>r.json()).then(drawH).catch(()=>{$('#tl').innerHTML='<li>Historie konnte nicht geladen werden.</li>'});
 
 // Links
@@ -333,7 +339,7 @@ const V=[
  ['Rundgang Hymer B654','https://www.youtube.com/results?search_query=Hymer+B+654','YouTube-Suche'],
  ['Wohnmobil winterfest machen','https://www.youtube.com/results?search_query=Wohnmobil+winterfest+machen','YouTube-Suche']];
 $('#vl').innerHTML=V.map(([t,u,s])=>`<li><a href="${u}">${esc(t)}</a><small>${esc(s)}</small></li>`).join('');
-$('#op').innerHTML=['Solar-Leerlaufspannung an sonnigem Mittag messen','Varta: Ah ablesen, Lasttest mit 150–250 W','Typenschild Ective fotografieren','Lädt der EBL die Starterbatterie mit?','Hauptsicherung Varta–Wechselrichter prüfen','Truma-Pinbelegung am Uhr-Anschluss messen','Fussbodenheizung: nur 12 V oder auch 230 V?'].map(x=>`<li>${esc(x)}</li>`).join('');
+$('#op').innerHTML=['Solar-Leerlaufspannung an sonnigem Mittag messen','Varta: Lasttest mit 150–250 W','Lädt der EBL die Starterbatterie mit?','Hauptsicherung Varta–Wechselrichter prüfen','Truma-Pinbelegung am Uhr-Anschluss messen','Fussbodenheizung: nur 12 V oder auch 230 V?'].map(x=>`<li>${esc(x)}</li>`).join('');
 
 // Notfall
 const NF=[
@@ -344,7 +350,7 @@ $('#nf').innerHTML=NF.map(det).join('');
 }
 </script>
 <!--pwa-->
-<link rel="stylesheet" href="../theme/aava.css"><link rel="stylesheet" href="theme.css?v=2026-12-27b">
+<link rel="stylesheet" href="../theme/aava.css"><link rel="stylesheet" href="theme.css?v=2026-12-27-180213">
 <script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
 <!--/pwa-->
 </body>
