@@ -307,7 +307,7 @@ const M=[
  ['Truma Combi Wartung',24,'2025-03-01','Heizung'],
  ['Vorderreifen ersetzen (neu 03/2024)',72,'2024-03-27','Fahrzeug'],
  ['Hinterreifen ersetzen (neu 07/2026)',72,'2026-07-22','Fahrzeug'],
- ['Wasser entleeren, winterfest',12,'2025-11-15','Wasser']];
+ ['Wasser entleeren, winterfest',12,'2026-11-29','Wasser']];
 const add=(d,m)=>{const x=new Date(d);x.setMonth(x.getMonth()+m);return x};
 const fmt=d=>d.toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'});
 const iv=m=>m===0?'sofort':m<12?m+' Monat':m%12?m+' Monate':(m/12)+(m===12?' Jahr':' Jahre');
@@ -344,7 +344,7 @@ $('#nf').innerHTML=NF.map(det).join('');
 }
 </script>
 <!--pwa-->
-<link rel="stylesheet" href="../theme/aava.css"><link rel="stylesheet" href="theme.css?v=2026-12-27a">
+<link rel="stylesheet" href="../theme/aava.css"><link rel="stylesheet" href="theme.css?v=2026-12-27b">
 <script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
 <!--/pwa-->
 </body>

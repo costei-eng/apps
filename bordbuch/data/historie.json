@@ -214,5 +214,17 @@
   "bereich": "Fahrzeug",
   "text": "Nacharbeiten zur MFK: Ölverlust Turbolader-Rücklauf behoben, Innenspiegel in Ordnung gebracht",
   "kosten": ""
+ },
+ {
+  "datum": "2026-12-27",
+  "bereich": "Wasser",
+  "text": "Abwasserleck repariert und Rohre ausgetauscht; Duschwanne foliert",
+  "kosten": ""
+ },
+ {
+  "datum": "2026-11-29",
+  "bereich": "Wasser",
+  "text": "Wasser abgelassen, winterfest (Datum ungefähr)",
+  "kosten": ""
  }
 ]
