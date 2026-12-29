@@ -1,6 +1,6 @@
 // Offline-Cache: erst Netz (immer aktuell), sonst Kopie aus dem Cache.
-const C='bordbuch-2026-12-27-180213';
-const PRE=["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./theme.css", "../theme/aava.css", "./data/historie.json", "./img/camper-aussen.jpg", "./img/camper-front.jpg", "./img/camper-seite.jpg", "./img/camper.jpg", "./img/gesamtsystem.jpg", "./img/innen-bad.jpg", "./img/innen-bett.jpg", "./img/innen-waschtisch.jpg", "./img/luftfilter.jpg", "./img/motorraum-front.jpg", "./img/motorraum-seite.jpg", "./img/schema-neu.jpg"];
+const C='bordbuch-2026-12-29-202430';
+const PRE=["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./theme.css", "../theme/aava.css", "./data/historie.json", "./img/camper-aussen.jpg", "./img/camper-front.jpg", "./img/camper-seite.jpg", "./img/camper.jpg", "./img/cockpit.jpg", "./img/gesamtsystem.jpg", "./img/innen-bad.jpg", "./img/innen-bett.jpg", "./img/innen-kueche.jpg", "./img/innen-kuehlschrank.jpg", "./img/innen-sitzgruppe.jpg", "./img/innen-waschtisch.jpg", "./img/innen-wohnraum.jpg", "./img/luftfilter.jpg", "./img/motorraum-front.jpg", "./img/motorraum-seite.jpg", "./img/schema-neu.jpg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bordbuch-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
