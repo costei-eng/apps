@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAUPE, SAND, WHITE = (127, 113, 92), (236, 234, 229), (255, 255, 255)
-VERSION = "2026-12-30-064752"  # bei jeder Änderung hochzählen -> Apps holen Update
+VERSION = "2026-12-30-110805"  # bei jeder Änderung hochzählen -> Apps holen Update
 
 APPS = {
     # ordner: (Name, Kurzname, Kürzel, Beschreibung)
